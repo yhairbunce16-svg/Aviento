@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mírate desde mis ojos</title>
+<meta name="description" content="Un calendario de adviento solo para ti.">
+
+<!-- ============================================================
+     ¿QUÉ ES ESTE ARCHIVO?
+     ------------------------------------------------------------
+     Todo el calendario (diseño + textos + funcionamiento) vive
+     en este ÚNICO archivo. No hay más carpetas que tocar.
+
+     Para editar una carta: Ctrl+F (o Cmd+F) y busca "DÍA 12"
+     (o el número que quieras), cambia el texto entre comillas,
+     y guarda / haz commit. Eso es todo.
+
+     Índice rápido de lo que hay más abajo:
+       1. ESTILOS            (colores, tipografía — no sueles tocar esto)
+       2. CONFIGURACIÓN      (tu nombre, su nombre, amigas)
+       3. LOS 24 DÍAS        (el contenido de cada carta)
+       4. FUNCIONAMIENTO     (el motor — no hace falta tocarlo)
+     ============================================================ -->
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     1. ESTILOS
+     ============================================================ -->
+<style>
+  :root{
+    --paper: #f6efe2;
+    --paper-deep: #efe4cf;
+    --ink: #4a3b32;
+    --ink-soft: #8a7968;
+    --burdeos: #7c2d3a;
+    --burdeos-deep: #5e2029;
+    --oro: #c9a227;
+    --oro-suave: #e4cd8a;
+    --hairline: rgba(74,59,50,0.18);
+    --shadow: rgba(74,59,50,0.18);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'EB Garamond', serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before{
+    content:"";
+    position: fixed;
+    inset:0;
+    pointer-events:none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse at top, rgba(124,45,58,0.05), transparent 55%),
+      radial-gradient(ellipse at bottom, rgba(201,162,39,0.06), transparent 55%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/></svg>");
+  }
+
+  ::selection{ background: var(--burdeos); color: var(--paper); }
+  a{ color: inherit; }
+
+  header.site-header{
+    position: relative; z-index: 2; text-align: center; padding: 7vh 6vw 4vh;
+  }
+  .site-eyebrow{
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: clamp(11px, 1vw, 13px); letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--burdeos); margin-bottom: 1.4rem;
+  }
+  .site-title{
+    font-family: 'Cormorant Garamond', serif; font-weight: 500;
+    font-size: clamp(36px, 7vw, 64px); color: var(--ink);
+    letter-spacing: 0.01em; cursor: default; user-select: none;
+  }
+  .site-subtitle{
+    margin-top: 1rem; font-style: italic; font-size: clamp(15px, 1.6vw, 19px);
+    color: var(--ink-soft); max-width: 560px; margin-left: auto; margin-right: auto; line-height: 1.6;
+  }
+  .wax-divider{
+    width: 54px; height: 54px; margin: 2.2rem auto 0; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--burdeos) 0%, var(--burdeos-deep) 70%);
+    box-shadow: 0 2px 6px var(--shadow); position: relative;
+  }
+  .wax-divider::after{
+    content:"♥"; position:absolute; inset:0; display:flex; align-items:center;
+    justify-content:center; color: var(--oro-suave); font-size: 20px;
+  }
+
+  .admin-banner{
+    display:none; position: sticky; top:0; z-index: 50; text-align:center;
+    background: var(--burdeos); color: var(--paper); font-family: 'Cormorant Garamond', serif;
+    letter-spacing: 0.12em; text-transform: uppercase; font-size: 12px; padding: 0.6rem 1rem;
+  }
+  .admin-banner.show{ display:block; }
+  .admin-banner button{
+    margin-left: 1rem; background: none; border: 1px solid var(--oro-suave);
+    color: var(--oro-suave); font-family: inherit; letter-spacing: inherit;
+    text-transform: inherit; font-size: inherit; padding: 0.15rem 0.7rem;
+    border-radius: 20px; cursor:pointer;
+  }
+
+  .calendar-wrap{ position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 2vh 6vw 10vh; }
+  .calendar-grid{ display:grid; grid-template-columns: repeat(6, 1fr); gap: clamp(10px, 1.6vw, 18px); }
+  @media (max-width: 720px){ .calendar-grid{ grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 440px){ .calendar-grid{ grid-template-columns: repeat(3, 1fr); } }
+
+  .day-cell{
+    aspect-ratio: 1 / 1; position: relative; background: var(--paper-deep);
+    border: 1px solid var(--hairline); border-radius: 10px; display:flex;
+    flex-direction:column; align-items:center; justify-content:center; cursor:pointer;
+    transition: transform .35s cubic-bezier(.19,1,.22,1), box-shadow .35s ease, background .35s ease;
+    overflow:hidden;
+  }
+  .day-cell:hover{ transform: translateY(-3px); box-shadow: 0 10px 22px var(--shadow); }
+  .day-cell .day-number{ font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(20px, 3vw, 30px); color: var(--ink); }
+  .day-cell .day-icon{ font-size: clamp(14px, 1.6vw, 18px); margin-top: 0.3rem; opacity: 0.75; }
+  .day-cell.is-sunday{ background: linear-gradient(160deg, var(--oro-suave), var(--paper-deep) 65%); border-color: var(--oro); }
+  .day-cell.is-special{ background: linear-gradient(160deg, #f1dede, var(--paper-deep) 65%); border-color: var(--burdeos); }
+  .day-cell.is-today{ box-shadow: 0 0 0 2px var(--burdeos), 0 10px 22px var(--shadow); }
+  .day-cell.is-today::before{
+    content:"HOY"; position:absolute; top: 6px; right: 6px;
+    font-family:'Cormorant Garamond', serif; font-size: 9px; letter-spacing: 0.14em; color: var(--burdeos);
+  }
+  .day-cell.is-opened{ background: var(--paper); }
+  .day-cell.is-opened .day-number{ color: var(--ink-soft); }
+  .day-cell.is-locked{ cursor:not-allowed; opacity: 0.55; }
+  .day-cell.is-locked::after{ content:"🔒"; position:absolute; bottom: 8px; font-size: 12px; opacity: 0.6; }
+  .day-cell:focus-visible{ outline: 2px solid var(--burdeos); outline-offset: 2px; }
+
+  .modal-overlay{
+    position: fixed; inset:0; z-index: 100; background: rgba(74,59,50,0.45);
+    backdrop-filter: blur(2px); display:flex; align-items:center; justify-content:center;
+    padding: 4vh 4vw; opacity:0; pointer-events:none; transition: opacity .35s ease;
+  }
+  .modal-overlay.show{ opacity:1; pointer-events:all; }
+  .modal-card{
+    position: relative; max-width: 620px; width:100%; max-height: 86vh; overflow-y:auto;
+    background: var(--paper); border-radius: 14px; padding: 6vh 7vw;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3); transform: translateY(24px) scale(0.98);
+    transition: transform .4s cubic-bezier(.19,1,.22,1);
+  }
+  .modal-overlay.show .modal-card{ transform: translateY(0) scale(1); }
+  .modal-close{
+    position:absolute; top: 1.1rem; right: 1.3rem; background:none; border:none;
+    font-size: 22px; color: var(--ink-soft); cursor:pointer; line-height:1;
+  }
+  .modal-close:hover{ color: var(--burdeos); }
+  .modal-eyebrow{
+    font-family:'Cormorant Garamond', serif; letter-spacing: 0.2em; text-transform: uppercase;
+    font-size: 11px; color: var(--burdeos); margin-bottom: 0.9rem;
+  }
+  .modal-title{
+    font-family:'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(24px, 3.4vw, 32px);
+    margin-bottom: 1.2rem; color: var(--ink);
+  }
+  .modal-body{ font-size: clamp(16px, 1.7vw, 18px); line-height: 1.75; color: var(--ink); }
+  .modal-body p + p{ margin-top: 1rem; }
+  .modal-body em.versicle{
+    display:block; font-style: italic; margin: 1.2rem 0; padding-left: 1rem;
+    border-left: 2px solid var(--oro); color: var(--ink-soft);
+  }
+  .modal-signature{ margin-top: 2rem; font-family:'Cormorant Garamond', serif; font-style: italic; color: var(--ink-soft); text-align:right; }
+
+  .golden-ticket{
+    position: relative; border-radius: 10px; padding: 2.4rem 1.6rem; margin: 1.2rem 0; text-align:center;
+    background: repeating-linear-gradient(135deg, rgba(0,0,0,0.03) 0 2px, transparent 2px 6px),
+                linear-gradient(135deg, #f3dd9b, #d8ae3f 45%, #b8862a 100%);
+    border: 2px solid var(--oro); box-shadow: 0 10px 28px rgba(184,134,42,0.35), inset 0 0 0 1px rgba(255,255,255,0.4);
+    color: #4a3410;
+  }
+  .golden-ticket .gt-eyebrow{ font-family:'Cormorant Garamond', serif; letter-spacing: 0.3em; text-transform: uppercase; font-size: 11px; margin-bottom: 0.6rem; }
+  .golden-ticket .gt-title{ font-family:'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(22px, 3vw, 28px); margin-bottom: 0.6rem; }
+  .golden-ticket .gt-sub{ font-size: 14px; font-style: italic; opacity: 0.85; }
+  .golden-ticket .gt-seal{
+    width: 46px; height: 46px; margin: 1.2rem auto 0; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, var(--burdeos), var(--burdeos-deep));
+    display:flex; align-items:center; justify-content:center; color: var(--oro-suave); font-size: 18px;
+  }
+
+  .scratch-wrap{ position: relative; margin: 1.2rem 0; border-radius: 10px; overflow:hidden; border: 1px solid var(--hairline); }
+  .scratch-reveal{
+    padding: 2.2rem 1.4rem; text-align:center; font-family:'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(18px, 2.2vw, 22px); background: var(--paper-deep); min-height: 110px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .scratch-canvas{ position:absolute; inset:0; cursor: grab; touch-action:none; }
+  .scratch-hint{ text-align:center; font-size: 12px; letter-spacing: 0.08em; text-transform:uppercase; color: var(--ink-soft); margin-top: 0.6rem; }
+
+  .trivia-box{ margin: 1.2rem 0; }
+  .trivia-q{ font-weight: 500; margin-bottom: 0.7rem; }
+  .trivia-options{ display:flex; flex-direction:column; gap: 0.5rem; margin-bottom: 1.4rem; }
+  .trivia-options button{
+    font-family:'EB Garamond', serif; font-size: 16px; text-align:left; padding: 0.6rem 0.9rem;
+    border-radius: 8px; border: 1px solid var(--hairline); background: var(--paper-deep); cursor:pointer;
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .trivia-options button:hover{ border-color: var(--burdeos); }
+  .trivia-options button.correct{ background: #dfeedb; border-color: #6a9c5c; }
+  .trivia-options button.wrong{ background: #f2d9d9; border-color: var(--burdeos); }
+  .trivia-feedback{ font-style: italic; color: var(--ink-soft); min-height: 1.4em; }
+
+  .radio-box{ margin: 1.2rem 0; border-radius: 10px; padding: 1.6rem; background: var(--ink); color: var(--paper); text-align:center; }
+  .radio-box .radio-label{ font-family:'Cormorant Garamond', serif; letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; color: var(--oro-suave); margin-bottom: 0.8rem; }
+  .radio-box audio{ width:100%; }
+
+  .voice-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 0.7rem; margin: 1.2rem 0; }
+  .voice-btn{
+    font-family:'Cormorant Garamond', serif; font-size: 15px; padding: 0.8rem 0.5rem; border-radius: 8px;
+    border: 1px solid var(--hairline); background: var(--paper-deep); cursor:pointer; transition: background .2s ease;
+  }
+  .voice-btn.playing{ background: var(--oro-suave); border-color: var(--oro); }
+  .voice-player{ margin-top: 1rem; display:none; }
+  .voice-player.show{ display:block; }
+  .voice-player audio{ width:100%; }
+
+  .intriga-screen{ text-align:center; padding: 2rem 0; }
+  .intriga-numbers{
+    font-family:'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(48px, 10vw, 86px);
+    letter-spacing: 0.05em; color: var(--burdeos); animation: latido 1.6s ease-in-out infinite;
+  }
+  @keyframes latido{ 0%, 100%{ transform: scale(1); opacity: 0.9; } 50%{ transform: scale(1.06); opacity: 1; } }
+  .intriga-sub{ margin-top: 1rem; font-style: italic; color: var(--ink-soft); }
+
+  .pocket-tag{
+    display:inline-block; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px;
+    color: var(--burdeos); border: 1px solid var(--burdeos); border-radius: 20px; padding: 0.2rem 0.9rem; margin-bottom: 1rem;
+  }
+
+  .block-ticket{ border: 2px dashed var(--burdeos); border-radius: 10px; padding: 1.4rem 1.2rem; margin: 1.2rem 0; background: #f6e9e9; }
+  .block-ticket .bt-title{
+    font-family:'Cormorant Garamond', serif; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size: 13px; color: var(--burdeos); margin-bottom: 0.5rem;
+  }
+
+  .hint-box{ border-left: 3px solid var(--oro); padding-left: 1rem; margin: 1.2rem 0; font-style: italic; color: var(--ink-soft); }
+
+  footer.site-footer{
+    position: relative; z-index: 2; text-align:center; padding: 4vh 6vw 6vh;
+    font-family:'Cormorant Garamond', serif; font-size: 11px; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+</style>
+</head>
+<body>
+
+  <div class="admin-banner" id="adminBanner">
+    MODO ADMIN — puedes abrir cualquier día
+    <button id="exitAdminBtn">Salir</button>
+  </div>
+
+  <header class="site-header">
+    <p class="site-eyebrow">1 — 24 de diciembre</p>
+    <h1 class="site-title" id="siteTitle">Mírate desde mis ojos</h1>
+    <p class="site-subtitle">Un refugio pequeño, un día a la vez, hasta Nochebuena.</p>
+    <div class="wax-divider"></div>
+  </header>
+
+  <main class="calendar-wrap">
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </main>
+
+  <footer class="site-footer">— Diciembre 2026 —</footer>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" id="modalCard"></div>
+  </div>
+
+<!-- ============================================================
+     2. CONFIGURACIÓN — edita estas líneas
+     ============================================================ -->
+<script>
+  const CONFIG = {
+    // Su nombre
+    herName: "[[NOMBRE]]",
+
+    // Cómo firmas tú
+    signOff: "[[TU FIRMA]]",
+
+    // Amigas para "La Caja de Voces" (18 de diciembre).
+    // Coloca cada audio dentro de la carpeta /audios del repositorio.
+    friends: [
+      { name: "[[AMIGA 1]]", audio: "audios/amiga1.mp3" },
+      { name: "[[AMIGA 2]]", audio: "audios/amiga2.mp3" },
+      { name: "[[AMIGA 3]]", audio: "audios/amiga3.mp3" },
+      { name: "[[AMIGA 4]]", audio: "audios/amiga4.mp3" }
+    ]
+  };
+
+/* ============================================================
+   3. LOS 24 DÍAS
+   ------------------------------------------------------------
+   Busca "DÍA 1", "DÍA 2", etc. (Ctrl+F / Cmd+F) para saltar
+   directo al que quieras editar. Cambia solo el texto entre
+   comillas / backticks — no toques las palabras antes de ":".
+   ============================================================ */
+  const DAYS = [
+
+    // ============================================================
+    // DÍA 1 — CARTA DE BIENVENIDA + BLOQUEO (hoy, 1 de diciembre)
+    // ============================================================
+    { day: 1, type: "bloqueo", pillar: "apertura",
+      eyebrow: "Carta de bienvenida · 1 de diciembre",
+      title: "Bienvenida a tu refugio",
+      bodyHTML: `
+        <p>Hola, ${CONFIG.herName}.</p>
+        <p>Esto que acabas de abrir no es un calendario de adviento cualquiera. Es un sitio pequeño, hecho solo para ti, al que puedes volver cada día de diciembre cuando lo necesites. Aquí no hay prisa, ni comparaciones, ni nadie pidiéndote nada: solo alguien recordándote, un día a la vez, quién eres cuando nadie más está mirando.</p>
+        <p>Sé que estos últimos meses han pesado más de la cuenta. Así que piensa en esto como tu terapia gratis diaria: un ratito tuyo, cada día, hasta Nochebuena.</p>
+        <p>Algunos días habrá solo palabras. Otros, una pista. Y algunos domingos, algo que se puede tocar con las manos. Todo a su tiempo.</p>
+      `,
+      extra: {
+        blockTitle: "Aviso oficial",
+        blockBody: "Antes de nada: no le pidas a tu padre el Calendario de Adviento de Glucody. Ya tiene dueño. No preguntes más, solo confía — esta Navidad ese antojo está cubierto."
+      }
+    },
+
+    // ============================================================
+    // DÍA 2 — Desarmar comparaciones (versículo)
+    // ============================================================
+    { day: 2, type: "dinamica", dynamicType: "versiculo", pillar: "comparaciones",
+      eyebrow: "Desarmar comparaciones",
+      title: "No eres una versión de nadie",
+      bodyHTML: `
+        <p>Hoy quiero que leas algo despacio: <em class="versicle">"No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios." (Isaías 41:10)</em></p>
+        <p>Lo escribo porque sé que estos meses las comparaciones han pesado: con otras, con un estándar que nadie firmó contigo. Pero tu cara cuando te ríes sin pensarlo, tu forma de fruncir el ceño cuando te concentras, ese gesto tuyo de morderte el labio cuando dudas... eso no lo tiene nadie más. No se puede comparar lo que es único.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 3 — Soltar mochilas ajenas (carta de bolsillo)
+    // ============================================================
+    { day: 3, type: "dinamica", dynamicType: "carta", pillar: "mochilas",
+      eyebrow: "Soltar mochilas ajenas",
+      title: "Ábreme cuando sientas que cargas con algo que no es tuyo",
+      bodyHTML: `
+        <p class="pocket-tag">Carta de bolsillo</p>
+        <p>Si hoy el ambiente en casa pesa, si una conversación de tus padres se te quedó enredada en el pecho: eso no es tuyo para arreglar. Tú no rompiste nada de eso, y no te toca a ti sostenerlo.</p>
+        <p>Puedes quererlos a los dos y, aun así, no cargar con sus conflictos. Suelta el peso que no firmaste. Respira. Hoy solo tienes que ser tú.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 4 — Validar tu vocación (canción) ✏️ EDITA MINUTO Y TÍTULO
+    // ============================================================
+    { day: 4, type: "dinamica", dynamicType: "cancion", pillar: "vocacion",
+      eyebrow: "Validar tu vocación",
+      title: "La canción de hoy",
+      bodyHTML: `
+        <p>Hoy no hay carta larga, solo una canción.</p>
+        <p>Escúchala desde el minuto <strong>[[MINUTO EXACTO]]</strong> — esa parte, en concreto, es la que me recuerda a ti cuando te veo volver cansada de prácticas y aun así con ganas de cuidar a alguien más.</p>
+        <p><strong>[[TÍTULO DE LA CANCIÓN — ARTISTA]]</strong></p>
+        <p class="hint-box">✏️ Edita este bloque con tu canción real y, si quieres, añade tu propia frase sobre por qué la elegiste — no hace falta citar la letra.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 5 — La huella que dejas (rasca y gana)
+    // ============================================================
+    { day: 5, type: "dinamica", dynamicType: "rasca", pillar: "huella",
+      eyebrow: "La huella que dejas",
+      title: "Rasca y gana de verdades",
+      bodyHTML: `<p>Desliza el dedo (o el ratón) sobre el recuadro gris para descubrir una verdad de hoy.</p>`,
+      extra: { scratchText: "Hay personas que, sin que tú lo sepas, piensan en ti con cariño ahora mismo. Dejas huella aunque no la veas." }
+    },
+
+    // ============================================================
+    // DÍA 6 — ENCUENTRO · Billete Dorado #1 (domingo)
+    // ============================================================
+    { day: 6, type: "encuentro", pillar: "encuentro",
+      eyebrow: "Domingo de encuentro · Billete Dorado #1",
+      title: "Hoy nos vemos",
+      bodyHTML: `<p>Guarda este billete y enséñamelo en persona hoy. Es tuyo.</p>`,
+      extra: {
+        giftTitle: "Calendario de Adviento Glucody",
+        giftSub: "El que no debías pedirle a tu padre, porque ya era mío regalártelo a ti."
+      }
+    },
+
+    // ============================================================
+    // DÍA 7 — Pista (lunes)
+    // ============================================================
+    { day: 7, type: "pista", pillar: "pista",
+      eyebrow: "Dosis de terapia gratis + pista",
+      title: "Un lunes más suave",
+      bodyHTML: `
+        <p>Lunes. Lo sé: el peor día para que todo pese un poco más. Así que aquí va tu dosis: eres mucho más fuerte de lo que esta semana te está pidiendo que seas, y aun así sigues levantándote. Eso no es poco, es todo.</p>
+        <p class="hint-box">🕯 Pista para el domingo que viene: el domingo que viene la mesa de tu casa va a oler a canela, leche condensada y a ese antojo que llevas meses pidiendo sin que nadie te haga caso. Esta vez sí te van a hacer caso.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 8 — Desarmar comparaciones (carta de bolsillo)
+    // ============================================================
+    { day: 8, type: "dinamica", dynamicType: "carta", pillar: "comparaciones",
+      eyebrow: "Desarmar comparaciones",
+      title: "Ábreme cuando te sientas insuficiente",
+      bodyHTML: `
+        <p class="pocket-tag">Carta de bolsillo</p>
+        <p>Si hoy alguien dijo algo, o simplemente el espejo dijo algo, y sentiste que no llegas: no es verdad. Insuficiente es una palabra que no te queda, nunca te quedó.</p>
+        <p>Lo que a otros les parece "demasiado" en ti — tu forma de sentir fuerte, de cuidar fuerte, de querer fuerte — es exactamente lo que a mí me sostiene. No le bajes el volumen a eso por nadie.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 9 — Soltar mochilas ajenas (versículo)
+    // ============================================================
+    { day: 9, type: "dinamica", dynamicType: "versiculo", pillar: "mochilas",
+      eyebrow: "Soltar mochilas ajenas",
+      title: "El descanso también es tuyo",
+      bodyHTML: `
+        <p><em class="versicle">"Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar." (Mateo 11:28)</em></p>
+        <p>No naciste para arbitrar los conflictos de los demás ni para sostener la economía emocional de toda una casa. Hoy, si puedes, suelta un poco esa cuerda. El descanso no hay que ganárselo, ya es tuyo.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 10 — Validar tu vocación (trivia) ✏️ EDITA PREGUNTAS
+    // ============================================================
+    { day: 10, type: "dinamica", dynamicType: "trivia", pillar: "vocacion",
+      eyebrow: "Validar tu vocación",
+      title: "Trivia de pareja",
+      bodyHTML: `<p>Tres preguntas nuestras. ✏️ Edita las preguntas, opciones y la respuesta correcta justo debajo, en este mismo archivo.</p>`,
+      extra: {
+        questions: [
+          { q: "[[¿En qué lugar nos dimos cuenta de que esto iba en serio?]]", options: ["[[Opción A]]", "[[Opción B]]", "[[Opción C]]"], correct: 0 },
+          { q: "[[¿Cuál es la comida que siempre pides cuando sales de prácticas agotada?]]", options: ["[[Opción A]]", "[[Opción B]]", "[[Opción C]]"], correct: 0 },
+          { q: "[[¿Qué es lo primero que hago yo cuando te veo triste?]]", options: ["[[Opción A]]", "[[Opción B]]", "[[Opción C]]"], correct: 0 }
+        ]
+      }
+    },
+
+    // ============================================================
+    // DÍA 11 — La huella que dejas (canción) ✏️ EDITA MINUTO Y TÍTULO
+    // ============================================================
+    { day: 11, type: "dinamica", dynamicType: "cancion", pillar: "huella",
+      eyebrow: "La huella que dejas",
+      title: "La canción de hoy",
+      bodyHTML: `
+        <p>Escúchala desde el minuto <strong>[[MINUTO EXACTO]]</strong>.</p>
+        <p><strong>[[TÍTULO DE LA CANCIÓN — ARTISTA]]</strong></p>
+        <p class="hint-box">✏️ Cuéntale aquí, con tus palabras, por qué esa parte te recuerda a la huella que deja en los demás.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 12 — Desarmar comparaciones (nota de voz / radio nocturna)
+    // ============================================================
+    { day: 12, type: "dinamica", dynamicType: "voz", pillar: "comparaciones",
+      eyebrow: "Desarmar comparaciones",
+      title: "Radio nocturna",
+      bodyHTML: `<p>Hoy no hay carta, hay una nota de voz. Ponla cuando estés tranquila, a solas, con auriculares si puedes.</p>`,
+      extra: { audio: "audios/dia12-radio-nocturna.mp3" }
+    },
+
+    // ============================================================
+    // DÍA 13 — ENCUENTRO · Billete Dorado #2 (domingo)
+    // ============================================================
+    { day: 13, type: "encuentro", pillar: "encuentro",
+      eyebrow: "Domingo de encuentro · Billete Dorado #2",
+      title: "Hoy nos vemos",
+      bodyHTML: `<p>Guarda este billete y enséñamelo en persona hoy. Es tuyo.</p>`,
+      extra: {
+        giftTitle: "Tarta de 3 leches",
+        giftSub: "El antojo que llevas meses pidiendo en casa. Hoy sí te hacen caso."
+      }
+    },
+
+    // ============================================================
+    // DÍA 14 — Pista (lunes)
+    // ============================================================
+    { day: 14, type: "pista", pillar: "pista",
+      eyebrow: "Dosis de terapia gratis + pista",
+      title: "Otro lunes, otra dosis",
+      bodyHTML: `
+        <p>Hoy quiero recordarte que lo que haces en tus prácticas no es pequeño. Cada persona a la que cuidas con esas manos tuyas se lleva algo contigo, aunque tú no te des cuenta. Eso también es una huella.</p>
+        <p class="hint-box">🕯 Pista para el domingo que viene: va a acompañarte en silencio, en las mañanas difíciles, justo al lado de las palabras en las que más confías.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 15 — Soltar mochilas ajenas (carta de bolsillo)
+    // ============================================================
+    { day: 15, type: "dinamica", dynamicType: "carta", pillar: "mochilas",
+      eyebrow: "Soltar mochilas ajenas",
+      title: "Ábreme cuando el ambiente en casa pese demasiado",
+      bodyHTML: `
+        <p class="pocket-tag">Carta de bolsillo</p>
+        <p>Si hoy la casa se siente tensa, respira hondo y recuerda: tú eres de paso por ese conflicto, no eres su dueña. No tienes que arreglarlo, mediarlo ni sentirlo como propio.</p>
+        <p>Cuando salgas de ahí, aquí sigo yo. Escríbeme, o simplemente ven. No hace falta explicar nada para que te abrace.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 16 — Validar tu vocación (versículo)
+    // ============================================================
+    { day: 16, type: "dinamica", dynamicType: "versiculo", pillar: "vocacion",
+      eyebrow: "Validar tu vocación",
+      title: "Hecha con un propósito",
+      bodyHTML: `
+        <p><em class="versicle">"Te alabaré; porque formidables, maravillosas son tus obras." (Salmos 139:14)</em></p>
+        <p>Lo que estás estudiando no es casualidad. Tu empatía, tu paciencia con quien sufre, tu manera de no rendirte en medio del cansancio: eso es vocación de verdad, y va a llevarte a tu primer trabajo con la cabeza bien alta.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 17 — La huella que dejas (canción) ✏️ EDITA MINUTO Y TÍTULO
+    // ============================================================
+    { day: 17, type: "dinamica", dynamicType: "cancion", pillar: "huella",
+      eyebrow: "La huella que dejas",
+      title: "La canción de hoy",
+      bodyHTML: `
+        <p>Escúchala desde el minuto <strong>[[MINUTO EXACTO]]</strong>.</p>
+        <p><strong>[[TÍTULO DE LA CANCIÓN — ARTISTA]]</strong></p>
+        <p class="hint-box">✏️ Tu reflexión aquí.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 18 — ESPECIAL · La Caja de Voces ✏️ SUBE LOS AUDIOS ANTES DE HOY
+    // ============================================================
+    { day: 18, type: "especial", pillar: "voces",
+      eyebrow: "Especial digital · 18 de diciembre",
+      title: "La Caja de Voces",
+      bodyHTML: `
+        <p>Les pedí a algunas personas que te quieren que te dijeran, con su propia voz, lo que significas para ellas. Toca un nombre para escuchar.</p>
+        <p class="hint-box">✏️ Sustituye los nombres en CONFIG (arriba del todo) y sube cada audio a la carpeta <code>/audios</code> antes del 18 de diciembre.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 19 — Desarmar comparaciones (rasca y gana)
+    // ============================================================
+    { day: 19, type: "dinamica", dynamicType: "rasca", pillar: "comparaciones",
+      eyebrow: "Desarmar comparaciones",
+      title: "Rasca y gana de verdades",
+      bodyHTML: `<p>Desliza el dedo sobre el recuadro gris.</p>`,
+      extra: { scratchText: "No estás compitiendo con nadie. No hay ranking de belleza, de paciencia ni de amor. Solo hay una versión de ti, y es la que yo elijo cada día." }
+    },
+
+    // ============================================================
+    // DÍA 20 — ENCUENTRO · Billete Dorado #3 (domingo)
+    // ============================================================
+    { day: 20, type: "encuentro", pillar: "encuentro",
+      eyebrow: "Domingo de encuentro · Billete Dorado #3",
+      title: "Hoy nos vemos",
+      bodyHTML: `<p>Guarda este billete y enséñamelo en persona hoy. Es tuyo.</p>`,
+      extra: {
+        giftTitle: "Para acompañar tu Biblia",
+        giftSub: "Algo pequeño para las páginas que más subrayas."
+      }
+    },
+
+    // ============================================================
+    // DÍA 21 — Pista (lunes)
+    // ============================================================
+    { day: 21, type: "pista", pillar: "pista",
+      eyebrow: "Dosis de terapia gratis + pista",
+      title: "Ya casi, ya casi",
+      bodyHTML: `
+        <p>Quedan pocos días. Mira atrás un segundo: todo lo que has cargado este año — el divorcio de tus padres, el estrés, las críticas, el cansancio de las prácticas — y aun así sigues aquí, sigues cuidando, sigues siendo tú. Eso se llama fortaleza, aunque tú no lo llames así.</p>
+        <p class="hint-box">🕯 Pista: esta semana el calendario va a parar un momento antes de abrir su último regalo. Presta atención a dos números.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 22 — Soltar mochilas ajenas (carta de bolsillo)
+    // ============================================================
+    { day: 22, type: "dinamica", dynamicType: "carta", pillar: "mochilas",
+      eyebrow: "Soltar mochilas ajenas",
+      title: "Ábreme cuando tengas un día largo",
+      bodyHTML: `
+        <p class="pocket-tag">Carta de bolsillo</p>
+        <p>Si hoy el día se hizo eterno, si llegaste a casa sin fuerzas para nada más: ya hiciste suficiente. No se te exige más por hoy.</p>
+        <p>Dos días más y cerramos diciembre juntos. Aguanta un poco, que lo que viene merece la pena.</p>
+      `
+    },
+
+    // ============================================================
+    // DÍA 23 — INTRIGA FINAL (100 / 75)
+    // ============================================================
+    { day: 23, type: "intriga", pillar: "intriga",
+      eyebrow: "Antesala del cierre",
+      title: "",
+      bodyHTML: `<p class="intriga-sub">Mañana lo entenderás. Guarda estos dos números.</p>`,
+      extra: { numbers: "100 / 75" }
+    },
+
+    // ============================================================
+    // DÍA 24 — FINAL · Billete Dorado + Carta de Año Nuevo (Nochebuena)
+    // ============================================================
+    { day: 24, type: "final", pillar: "final",
+      eyebrow: "Nochebuena · Billete Dorado Final",
+      title: "La Joya de la Corona",
+      bodyHTML: `
+        <p>100 / 75. Tu primera toma de tensión manual perfecta en prácticas. El día que, sin que nadie te ayudara, demostraste que vas a ser excelente en lo tuyo. Por eso esos dos números van grabados en lo que te doy hoy.</p>
+        <p class="pocket-tag">Carta de Año Nuevo</p>
+        <p>${CONFIG.herName}, este diciembre quise recordarte cada día quién eres de verdad: alguien que carga menos culpa de la que cree, que vale más de lo que las comparaciones le dicen, y que está a punto de empezar su primer trabajo — el principio de todo lo que has estado construyendo.</p>
+        <p>Que el año que entra te encuentre más ligera, más segura, y sabiendo que aquí, a tu lado, siempre vas a tener un lugar sin exigencias donde simplemente ser tú.</p>
+        <p class="modal-signature">— ${CONFIG.signOff}</p>
+      `,
+      extra: {
+        giftTitle: "Pulsera 100/75",
+        giftSub: "Grabada con los números de tu primer gran logro en prácticas."
+      }
+    }
+
+  ]; // fin de DAYS
+
+/* ============================================================
+   4. FUNCIONAMIENTO (el motor — no hace falta tocar nada de aquí
+      para abajo, salvo que quieras cambiar el año en YEAR)
+   ============================================================ */
+(function () {
+  "use strict";
+
+  const TIMEZONE = "Europe/Madrid";
+  const YEAR = 2026; // ✏️ cambia aquí si reutilizas el calendario otro año
+  const OPENED_KEY = "adviento_opened_days";
+  const ADMIN_KEY = "adviento_admin_mode";
+
+  function todayInMadrid() {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: TIMEZONE, year: "numeric", month: "2-digit", day: "2-digit"
+    }).formatToParts(now);
+    const map = {};
+    parts.forEach(p => (map[p.type] = p.value));
+    return { year: Number(map.year), month: Number(map.month), day: Number(map.day) };
+  }
+
+  function isAdmin() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("admin") === "1") sessionStorage.setItem(ADMIN_KEY, "1");
+    return sessionStorage.getItem(ADMIN_KEY) === "1";
+  }
+
+  function exitAdmin() {
+    sessionStorage.removeItem(ADMIN_KEY);
+    location.href = location.pathname;
+  }
+
+  (function setupSecretTitleClick() {
+    let clicks = 0;
+    let timer = null;
+    document.addEventListener("DOMContentLoaded", () => {
+      const title = document.getElementById("siteTitle");
+      if (!title) return;
+      title.addEventListener("click", () => {
+        clicks++;
+        clearTimeout(timer);
+        timer = setTimeout(() => (clicks = 0), 1500);
+        if (clicks >= 5) {
+          clicks = 0;
+          const current = sessionStorage.getItem(ADMIN_KEY) === "1";
+          if (current) sessionStorage.removeItem(ADMIN_KEY);
+          else sessionStorage.setItem(ADMIN_KEY, "1");
+          location.reload();
+        }
+      });
+    });
+  })();
+
+  function getOpenedDays() {
+    try { return JSON.parse(localStorage.getItem(OPENED_KEY) || "[]"); }
+    catch (e) { return []; }
+  }
+  function markOpened(day) {
+    const opened = getOpenedDays();
+    if (!opened.includes(day)) {
+      opened.push(day);
+      localStorage.setItem(OPENED_KEY, JSON.stringify(opened));
+    }
+  }
+
+  function buildGrid() {
+    const grid = document.getElementById("calendarGrid");
+    const today = todayInMadrid();
+    const admin = isAdmin();
+    const opened = getOpenedDays();
+
+    document.getElementById("adminBanner").classList.toggle("show", admin);
+    grid.innerHTML = "";
+
+    DAYS.forEach(dayData => {
+      const cell = document.createElement("button");
+      cell.className = "day-cell";
+      cell.setAttribute("aria-label", `Día ${dayData.day} de diciembre`);
+
+      const isUnlocked =
+        admin ||
+        today.year > YEAR ||
+        (today.year === YEAR && today.month > 12) ||
+        (today.year === YEAR && today.month === 12 && today.day >= dayData.day);
+
+      const isToday = !admin && today.year === YEAR && today.month === 12 && today.day === dayData.day;
+
+      if (dayData.type === "encuentro") cell.classList.add("is-sunday");
+      if (dayData.type === "especial" || dayData.type === "final" || dayData.type === "intriga") cell.classList.add("is-special");
+      if (isToday) cell.classList.add("is-today");
+      if (opened.includes(dayData.day)) cell.classList.add("is-opened");
+
+      if (!isUnlocked) { cell.classList.add("is-locked"); cell.disabled = true; }
+
+      const icon = iconFor(dayData);
+      cell.innerHTML = `
+        <span class="day-number">${dayData.day}</span>
+        <span class="day-icon">${isUnlocked ? icon : ""}</span>
+      `;
+
+      cell.addEventListener("click", () => {
+        if (!isUnlocked) return;
+        markOpened(dayData.day);
+        cell.classList.add("is-opened");
+        openModal(dayData);
+      });
+
+      grid.appendChild(cell);
+    });
+  }
+
+  function iconFor(d) {
+    switch (d.type) {
+      case "bloqueo": return "✉️";
+      case "pista": return "🗝️";
+      case "encuentro": return "🎟️";
+      case "especial": return "🎙️";
+      case "intriga": return "🕯️";
+      case "final": return "👑";
+      default:
+        switch (d.dynamicType) {
+          case "carta": return "✉️";
+          case "versiculo": return "📖";
+          case "cancion": return "🎵";
+          case "rasca": return "✨";
+          case "trivia": return "❓";
+          case "voz": return "📻";
+          default: return "•";
+        }
+    }
+  }
+
+  let overlay, card;
+
+  function openModal(dayData) {
+    card.innerHTML = renderDay(dayData);
+    overlay.classList.add("show");
+    wirePostRenderInteractions(dayData);
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    overlay.classList.remove("show");
+    document.body.style.overflow = "";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    overlay = document.getElementById("modalOverlay");
+    card = document.getElementById("modalCard");
+    overlay.addEventListener("click", e => { if (e.target === overlay) closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+    const exitBtn = document.getElementById("exitAdminBtn");
+    if (exitBtn) exitBtn.addEventListener("click", exitAdmin);
+    buildGrid();
+  });
+
+  function renderDay(d) {
+    let extraHTML = "";
+
+    if (d.type === "bloqueo" && d.extra) {
+      extraHTML = `
+        <div class="block-ticket">
+          <div class="bt-title">${d.extra.blockTitle}</div>
+          <div>${d.extra.blockBody}</div>
+        </div>`;
+    }
+
+    if (d.type === "encuentro" || d.type === "final") {
+      extraHTML = `
+        <div class="golden-ticket">
+          <div class="gt-eyebrow">Billete Dorado</div>
+          <div class="gt-title">${d.extra.giftTitle}</div>
+          <div class="gt-sub">${d.extra.giftSub}</div>
+          <div class="gt-seal">❦</div>
+        </div>`;
+    }
+
+    if (d.type === "intriga") {
+      extraHTML = `<div class="intriga-screen"><div class="intriga-numbers">${d.extra.numbers}</div></div>`;
+    }
+
+    if (d.type === "dinamica" && d.dynamicType === "rasca") {
+      extraHTML = `
+        <div class="scratch-wrap" id="scratchWrap">
+          <div class="scratch-reveal">${d.extra.scratchText}</div>
+          <canvas class="scratch-canvas" id="scratchCanvas"></canvas>
+        </div>
+        <div class="scratch-hint">Desliza el dedo o el ratón para rascar</div>`;
+    }
+
+    if (d.type === "dinamica" && d.dynamicType === "trivia") {
+      extraHTML = `<div class="trivia-box" id="triviaBox"></div>`;
+    }
+
+    if (d.type === "dinamica" && d.dynamicType === "voz") {
+      extraHTML = `
+        <div class="radio-box">
+          <div class="radio-label">Radio nocturna</div>
+          <audio controls src="${d.extra.audio}"></audio>
+        </div>`;
+    }
+
+    if (d.type === "especial") {
+      extraHTML = `
+        <div class="voice-grid" id="voiceGrid"></div>
+        <div class="voice-player" id="voicePlayer"><audio controls id="voiceAudio"></audio></div>`;
+    }
+
+    return `
+      <button class="modal-close" aria-label="Cerrar" id="modalCloseBtn">&times;</button>
+      <div class="modal-eyebrow">${d.eyebrow || ""}</div>
+      ${d.title ? `<div class="modal-title">${d.title}</div>` : ""}
+      <div class="modal-body">${d.bodyHTML || ""}</div>
+      ${extraHTML}
+    `;
+  }
+
+  function wirePostRenderInteractions(d) {
+    const closeBtn = document.getElementById("modalCloseBtn");
+    if (closeBtn) closeBtn.addEventListener("click", closeModal);
+    if (d.type === "dinamica" && d.dynamicType === "rasca") setupScratch();
+    if (d.type === "dinamica" && d.dynamicType === "trivia") setupTrivia(d.extra.questions);
+    if (d.type === "especial") setupVoiceBox();
+  }
+
+  function setupScratch() {
+    const wrap = document.getElementById("scratchWrap");
+    const canvas = document.getElementById("scratchCanvas");
+    if (!wrap || !canvas) return;
+
+    function sizeCanvas() {
+      canvas.width = wrap.clientWidth;
+      canvas.height = wrap.clientHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#d8d2c4";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.font = "14px 'Cormorant Garamond', serif";
+      ctx.fillStyle = "#8a7968";
+      ctx.textAlign = "center";
+      ctx.fillText("· · ·", canvas.width / 2, canvas.height / 2);
+    }
+    sizeCanvas();
+    window.addEventListener("resize", sizeCanvas);
+
+    const ctx = canvas.getContext("2d");
+    ctx.globalCompositeOperation = "destination-out";
+    let drawing = false;
+
+    function scratchAt(x, y) { ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill(); }
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+    function start(e) { drawing = true; const p = getPos(e); scratchAt(p.x, p.y); }
+    function move(e) { if (!drawing) return; const p = getPos(e); scratchAt(p.x, p.y); }
+    function end() { drawing = false; }
+
+    canvas.addEventListener("mousedown", start);
+    canvas.addEventListener("mousemove", move);
+    window.addEventListener("mouseup", end);
+    canvas.addEventListener("touchstart", e => { start(e); }, { passive: true });
+    canvas.addEventListener("touchmove", e => { move(e); }, { passive: true });
+    canvas.addEventListener("touchend", end);
+  }
+
+  function setupTrivia(questions) {
+    const box = document.getElementById("triviaBox");
+    if (!box || !questions) return;
+    let current = 0;
+
+    function render() {
+      if (current >= questions.length) {
+        box.innerHTML = `<p class="trivia-feedback">Eso es todo por hoy. 💛</p>`;
+        return;
+      }
+      const q = questions[current];
+      box.innerHTML = `
+        <div class="trivia-q">${current + 1}. ${q.q}</div>
+        <div class="trivia-options">${q.options.map((opt, i) => `<button data-i="${i}">${opt}</button>`).join("")}</div>
+        <div class="trivia-feedback" id="triviaFeedback"></div>
+      `;
+      box.querySelectorAll(".trivia-options button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.dataset.i);
+          const feedback = document.getElementById("triviaFeedback");
+          box.querySelectorAll(".trivia-options button").forEach(b => (b.disabled = true));
+          if (i === q.correct) {
+            btn.classList.add("correct");
+            feedback.textContent = "¡Exacto!";
+          } else {
+            btn.classList.add("wrong");
+            box.querySelectorAll(".trivia-options button")[q.correct].classList.add("correct");
+            feedback.textContent = "Casi, era la otra.";
+          }
+          setTimeout(() => { current++; render(); }, 1200);
+        });
+      });
+    }
+    render();
+  }
+
+  function setupVoiceBox() {
+    const grid = document.getElementById("voiceGrid");
+    const player = document.getElementById("voicePlayer");
+    const audio = document.getElementById("voiceAudio");
+    if (!grid) return;
+
+    CONFIG.friends.forEach(friend => {
+      const btn = document.createElement("button");
+      btn.className = "voice-btn";
+      btn.textContent = friend.name;
+      btn.addEventListener("click", () => {
+        grid.querySelectorAll(".voice-btn").forEach(b => b.classList.remove("playing"));
+        btn.classList.add("playing");
+        audio.src = friend.audio;
+        player.classList.add("show");
+        audio.play().catch(() => {});
+      });
+      grid.appendChild(btn);
+    });
+  }
+})();
+</script>
+</body>
+</html>
