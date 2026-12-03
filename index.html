@@ -23,7 +23,7 @@
        4. FUNCIONAMIENTO     (el motor — no hace falta tocarlo)
      ============================================================ -->
 
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Caveat:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- ============================================================
      1. ESTILOS
@@ -232,6 +232,58 @@
   @keyframes latido{ 0%, 100%{ transform: scale(1); opacity: 0.9; } 50%{ transform: scale(1.06); opacity: 1; } }
   .intriga-sub{ margin-top: 1rem; font-style: italic; color: var(--ink-soft); }
 
+  /* ---------- CARTA EN EL TIEMPO (día 3) ---------- */
+  .envelope{
+    display:block; position:relative; width:min(320px,100%); aspect-ratio: 3 / 2; margin: 1.6rem auto;
+    border: 1px solid rgba(124,45,58,.25); border-radius: 8px; cursor:pointer;
+    background: linear-gradient(160deg,#f3e6c8,#e5d2a6); box-shadow: 0 12px 26px var(--shadow);
+    transition: transform .4s cubic-bezier(.19,1,.22,1), box-shadow .4s ease;
+  }
+  .envelope:hover{ transform: translateY(-3px) rotate(-.6deg); box-shadow: 0 18px 34px var(--shadow); }
+  .envelope::before{
+    content:""; position:absolute; inset:0 0 38% 0; border-radius: 8px 8px 0 0;
+    background: linear-gradient(180deg,#ead9b0,#dcc593); clip-path: polygon(0 0,100% 0,50% 100%);
+  }
+  .env-seal{
+    position:absolute; left:50%; top:42%; transform: translate(-50%,-50%); width:54px; height:54px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--burdeos), var(--burdeos-deep) 75%);
+    box-shadow: 0 3px 8px rgba(0,0,0,.3); display:flex; align-items:center; justify-content:center;
+    color: var(--oro-suave); font-size: 20px;
+  }
+  .env-label{
+    position:absolute; left:0; right:0; bottom: 12%; text-align:center; font-family:'Cormorant Garamond', serif;
+    font-style: italic; font-size: 15px; letter-spacing:.06em; color: var(--ink-soft);
+  }
+
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(16px); } to{ opacity:1; transform:none; } }
+  .past-letter{
+    display:none; margin: 1.4rem 0 .6rem; padding: 1.8rem 1.5rem; border-radius: 4px;
+    background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(124,45,58,.07) 31px 32px), linear-gradient(160deg,#f6ead0,#eddbb4);
+    border: 1px solid rgba(74,59,50,.15); box-shadow: 0 14px 30px var(--shadow);
+  }
+  .past-letter.show{ display:block; animation: fadeUp 1.2s ease both; }
+  .past-head{ font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px; letter-spacing:.14em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 1rem; }
+  .past-head{ transition: opacity .4s ease; }
+  .past-stage{ position: relative; }
+  .past-text p, .new-text p{
+    font-family:'Caveat','Cormorant Garamond', cursive; font-size: clamp(21px, 2.6vw, 25px); line-height: 1.5;
+    color: #3d2f27; margin: 0 0 1rem;
+  }
+  .new-text{ position:absolute; left:0; top:0; width:100%; }
+  .past-text .w, .past-text .k, .new-text .nw{ display:inline-block; vertical-align: bottom; white-space: nowrap; }
+  .c{ display:inline-block; }
+  .past-text .c{ transition: opacity 1.4s ease, color 1.4s ease, text-shadow 1.4s ease; }
+  .new-text .c{ opacity:0; }
+  .past-text.glow .w .c{ opacity:.16; }
+  .past-text.glow .k .c{ color: var(--burdeos); text-shadow: 0 0 10px rgba(201,162,39,.75); }
+  .reveal-btn{
+    display:none; margin: 1.2rem auto 0; font-family:'Cormorant Garamond', serif; font-size: 16px; letter-spacing:.08em;
+    padding: .8rem 1.6rem; border-radius: 999px; border: 1px solid var(--burdeos); background: transparent; color: var(--burdeos); cursor:pointer;
+    transition: background .3s ease, color .3s ease, transform .3s ease;
+  }
+  .reveal-btn.show{ display:block; animation: fadeUp 1s ease both; }
+  .reveal-btn:hover{ background: var(--burdeos); color: var(--paper); transform: translateY(-2px); }
+
   .pocket-tag{
     display:inline-block; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px;
     color: var(--burdeos); border: 1px solid var(--burdeos); border-radius: 20px; padding: 0.2rem 0.9rem; margin-bottom: 1rem;
@@ -363,16 +415,59 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     },
 
     // ============================================================
-    // DÍA 3 — Soltar mochilas ajenas (carta de bolsillo)
+    // DÍA 3 — UNA CARTA EN EL TIEMPO (sobre, carta del pasado, revelar, agradecimiento)
     // ============================================================
-    { day: 3, type: "dinamica", dynamicType: "carta", pillar: "mochilas",
-      eyebrow: "Soltar mochilas ajenas",
-      title: "Ábreme cuando sientas que cargas con algo que no es tuyo",
+    { day: 3, type: "dinamica", dynamicType: "tiempo", pillar: "tiempo",
+      eyebrow: "Una carta en el tiempo",
+      title: "Escrita antes de conocerte",
       bodyHTML: `
-        <p class="pocket-tag">Carta de bolsillo</p>
-        <p>Si hoy el ambiente en casa pesa, si una conversación de tus padres se te quedó enredada en el pecho: eso no es tuyo para arreglar. Tú no rompiste nada de eso, y no te toca a ti sostenerlo.</p>
-        <p>Puedes quererlos a los dos y, aun así, no cargar con sus conflictos. Suelta el peso que no firmaste. Respira. Hoy solo tienes que ser tú.</p>
-      `
+        <p>Antes de subirme al avión a España, le escribí una carta a mi yo del futuro. Hoy quiero que la leas tú.</p>
+      `,
+      extra: {
+        // ✏️ LA CARTA DEL PASADO (la que escribiste antes de viajar).
+        // - Separa los párrafos con una línea en blanco.
+        // - Las palabras entre *asteriscos* se ILUMINAN un instante antes de que
+        //   todas las letras echen a volar y se reordenen en la carta nueva.
+        //   (Si no quieres ese efecto, quita los asteriscos.)
+        pastLetter: `
+          Hola, yo del futuro.
+
+          Son las tantas de la madrugada y no puedo dormir. Tengo la maleta a medio cerrar, el pasaporte en la mano y el estómago hecho un nudo. *Mañana todo cambia* y todavía no sé si estoy listo, aunque por fuera finjo que sí. (Me despedí de todos haciéndome el duro. Por dentro, un desastre.)
+
+          A ver, lo primero: el trabajo. *Voy a buscar trabajo,* el que sea, aunque tenga que cargar cajas o fregar platos, porque el dinero no me va a durar para siempre y no pienso volver con las manos vacías. Quiero demostrar que no vine a perder el tiempo, que valgo, que puedo solo. Y si algún día puedo vivir de lo que me gusta, mejor todavía, pero eso ya sería pasarse de soñador.
+
+          Luego están los estudios, y ahí sí que me tiembla todo. Tengo que sacar los papeles, apuntarme a lo que sea, aprender cosas que ni sé cómo se dicen en español de España. ¿Y si no entiendo a nadie? ¿Y si se ríen de mi acento? ¿Y si los demás saben mucho más y se nota? Da igual. *Voy a estudiar* hasta que me duelan los ojos.
+
+          Y después pienso en la gente (sí, ya sé, cambio de tema como un loco). En los que dejo atrás y en los que ni conozco todavía. ¿Y si no hago amigos? ¿Y si un domingo cualquiera me siento solo y no tengo a quién llamar? Sé que debería concentrarme en lo práctico. *Pero lo que de verdad necesito es gente que se quede.* Gente buena, de la que no se va cuando las cosas se ponen feas.
+
+          Y hay algo que no le he dicho a nadie, así que ni se te ocurra reírte. Quiero encontrar a *alguien con quien no tenga que fingir,* que se ría de mis chistes malos, *que me abrace cuando todo pese,* que me escuche a las tantas de la madrugada y *que convierta cualquier lugar en casa.* No sé cómo, ni dónde, ni cuándo. Solo sé que lo quiero.
+
+          Sé que suena a película, pero por pedir que no quede. *No sé si existes.* Pero por si acaso, te escribo también a ti, a quien todavía no conozco. *Ojalá te encuentre.* Y si algún día lees esto, no te asustes. *Ojalá seas tú.*
+
+          Bueno, ya, a dormir, que mañana me toca ser valiente. *Todo va a salir bien.* Eso me repito, a ver si me lo creo. Suerte, yo. Tú puedes con esto.
+
+          P.D. Si ya sabes cocinar algo que no sea huevo frito, avísame. Y si el frío es tan horrible como dicen, que alguien te preste una bufanda.
+        `,
+        // ✏️ LA CARTA NUEVA (la que se forma al pulsar "Revelar", con las letras de la carta vieja).
+        // Escríbela como quieras, separando párrafos con una línea en blanco. Se reordena sola:
+        // las palabras que ya existían en la carta vieja viajan enteras y las letras que falten
+        // aparecen como polvo de estrellas. Cuanto más personal, mejor.
+        newLetter: `
+          ${CONFIG.herName},
+
+          Esa carta la escribí a las tantas de la madrugada, con miedo de todo y una lista enorme de cosas por conseguir. Pedía trabajo, pedía estudios, pedía gente buena. Y entre líneas, sin atreverme a decirlo, pedía alguien con quien no tuviera que fingir.
+
+          No sabía que existías. No sabía que me abrazarías cuando todo pesara, ni que convertirías cualquier lugar en casa solo con estar. Superaste cada deseo que tuve, con creces, sin esfuerzo, siendo tú.
+
+          Gracias por tu risa, por tu manera de cuidar a todos, por mirarme como si yo valiera todo lo que yo no creía valer. Contigo no hay nada que fingir. Contigo todo es verdad.
+
+          Gracias por ser la respuesta a todo lo que le pedí a esta vida. Todo salió bien, mi amor. Mejor que bien: salió contigo.
+
+          Te quiero hoy, mañana y todas las madrugadas que me quedan por vivir.
+
+          — ${CONFIG.signOff}
+        `
+      }
     },
 
     // ============================================================
@@ -770,6 +865,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
           case "rasca": return "✨";
           case "trivia": return "❓";
           case "voz": return "📻";
+          case "tiempo": return "💌";
           default: return "•";
         }
     }
@@ -837,6 +933,22 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
       extraHTML = `<div class="trivia-box" id="triviaBox"></div>`;
     }
 
+    if (d.type === "dinamica" && d.dynamicType === "tiempo") {
+      extraHTML = `
+        <button class="envelope" id="tiempoEnvelope" aria-label="Abrir la carta">
+          <span class="env-seal">❦</span>
+          <span class="env-label">Ábrela</span>
+        </button>
+        <div class="past-letter" id="pastLetter">
+          <div class="past-head" id="pastHead">Antes de viajar a España</div>
+          <div class="past-stage" id="pastStage">
+            <div class="past-text" id="pastText"></div>
+            <div class="new-text" id="newText"></div>
+          </div>
+        </div>
+        <button class="reveal-btn" id="revealBtn">Revelar lo que de verdad decía</button>`;
+    }
+
     if (d.type === "dinamica" && d.dynamicType === "voz") {
       extraHTML = `
         <div class="radio-box">
@@ -865,6 +977,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
     if (d.type === "dinamica" && d.dynamicType === "rasca") setupScratch();
     if (d.type === "dinamica" && d.dynamicType === "trivia") setupTrivia(d.extra.questions);
+    if (d.type === "dinamica" && d.dynamicType === "tiempo") setupTiempo(d.extra);
     if (d.type === "especial") setupVoiceBox();
   }
 
@@ -944,6 +1057,187 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
       });
     }
     render();
+  }
+
+  function setupTiempo(extra) {
+    const envelope = document.getElementById("tiempoEnvelope");
+    const letter = document.getElementById("pastLetter");
+    const head = document.getElementById("pastHead");
+    const stage = document.getElementById("pastStage");
+    const oldText = document.getElementById("pastText");
+    const newText = document.getElementById("newText");
+    const btn = document.getElementById("revealBtn");
+
+    const isLetter = ch => /\p{L}/u.test(ch);
+    const fold = ch => ch.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+    // Palabra -> <span> con cada letra en su propio <span class="c">
+    function makeWord(word, cls) {
+      const w = document.createElement("span");
+      w.className = cls;
+      Array.from(word).forEach(ch => {
+        const c = document.createElement("span");
+        c.className = "c";
+        c.textContent = ch;
+        w.appendChild(c);
+      });
+      return w;
+    }
+
+    // Texto plano (párrafos separados por línea en blanco) -> palabras y letras
+    function buildInto(container, text, wordCls, useMarks) {
+      container.innerHTML = "";
+      text.trim().split(/\n\s*\n/).forEach(par => {
+        const p = document.createElement("p");
+        const clean = par.replace(/\s+/g, " ").trim();
+        const parts = useMarks ? clean.split(/(\*[^*]+\*)/) : [clean];
+        parts.forEach(part => {
+          if (!part) return;
+          const keep = useMarks && part.charAt(0) === "*";
+          (keep ? part.slice(1, -1) : part).trim().split(" ").forEach(w => {
+            if (!w) return;
+            p.appendChild(makeWord(w, keep ? "k" : wordCls));
+            p.appendChild(document.createTextNode(" "));
+          });
+        });
+        container.appendChild(p);
+      });
+    }
+
+    buildInto(oldText, extra.pastLetter, "w", true);
+
+    // La magia: las letras de la carta vieja vuelan hasta formar la carta nueva
+    function morph() {
+      buildInto(newText, extra.newLetter, "nw", false);
+      const oh = oldText.offsetHeight, nh = newText.offsetHeight;
+      stage.style.height = oh + "px";
+      stage.style.transition = "height .9s ease";
+      if (nh > oh) stage.style.height = nh + "px";
+
+      const sr = stage.getBoundingClientRect();
+      const pos = el => { const r = el.getBoundingClientRect(); return { x: r.left - sr.left, y: r.top - sr.top }; };
+
+      const oldWords = Array.from(oldText.querySelectorAll(".w, .k")).map(el => {
+        const chars = Array.from(el.children).map(c => Object.assign({ el: c, ch: c.textContent, used: false }, pos(c)));
+        const letters = chars.filter(c => isLetter(c.ch));
+        return { chars, letters, key: letters.map(c => c.ch).join("").toLowerCase(), used: false };
+      });
+      const newWords = Array.from(newText.querySelectorAll(".nw")).map(el => {
+        const chars = Array.from(el.children).map(c => Object.assign({ el: c, ch: c.textContent, src: null, delay: 0 }, pos(c)));
+        const letters = chars.filter(c => isLetter(c.ch));
+        return { chars, letters, key: letters.map(c => c.ch).join("").toLowerCase() };
+      });
+
+      // Paso 1: palabras que ya existen en la carta vieja viajan enteras (la más cercana)
+      newWords.forEach(nw => {
+        if (nw.letters.length < 2) return;
+        let best = null, bd = Infinity;
+        oldWords.forEach(ow => {
+          if (ow.used || ow.key !== nw.key) return;
+          const d = dist(ow.chars[0], nw.chars[0]);
+          if (d < bd) { bd = d; best = ow; }
+        });
+        if (!best) return;
+        best.used = true;
+        const base = Math.random() * 1.1;
+        nw.letters.forEach((tg, i) => {
+          tg.src = best.letters[i];
+          tg.src.used = true;
+          tg.delay = base + i * 0.03;
+        });
+      });
+
+      // Paso 2: el resto se forma con letras sueltas sobrantes (la más cercana de cada tipo)
+      const pool = new Map(), foldPool = new Map();
+      const add = (m, k, c) => { if (!m.has(k)) m.set(k, []); m.get(k).push(c); };
+      oldWords.forEach(ow => ow.chars.forEach(c => {
+        if (!c.used) { add(pool, c.ch, c); add(foldPool, fold(c.ch), c); }
+      }));
+      const take = (list, tg) => {
+        let best = null, bd = Infinity;
+        (list || []).forEach(c => { if (c.used) return; const d = dist(c, tg); if (d < bd) { bd = d; best = c; } });
+        if (best) best.used = true;
+        return best;
+      };
+      newWords.forEach(nw => nw.chars.forEach(tg => {
+        if (tg.src) return;
+        const c = take(pool.get(tg.ch), tg) || take(foldPool.get(fold(tg.ch)), tg);
+        if (c) { tg.src = c; tg.delay = Math.random() * 1.4; }
+      }));
+
+      let tEnd = 0;
+      const ease = "cubic-bezier(.45,.05,.2,1)";
+
+      newWords.forEach(nw => nw.chars.forEach(tg => {
+        if (tg.src) {
+          const dx = tg.x - tg.src.x, dy = tg.y - tg.src.y;
+          const dur = 1700 + Math.random() * 900;
+          const delay = tg.delay * 1000;
+          tEnd = Math.max(tEnd, delay + dur);
+          const arc = (Math.random() - 0.5) * 60;
+          const spin = (Math.random() - 0.5) * 50;
+          const a = tg.src.el.animate([
+            { transform: "translate(0px,0px) rotate(0deg)", offset: 0 },
+            { transform: `translate(${dx * 0.5 + arc}px, ${dy * 0.5 - 40}px) rotate(${spin}deg)`, offset: 0.5 },
+            { transform: `translate(${dx}px, ${dy}px) rotate(0deg)`, offset: 1 }
+          ], { duration: dur, delay, easing: ease, fill: "forwards" });
+          a.onfinish = () => {
+            tg.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, fill: "forwards" });
+            tg.src.el.style.transition = "opacity .45s ease";
+            tg.src.el.style.opacity = "0";
+          };
+        } else {
+          // Letras que no existían en la carta vieja: aparecen como polvo de estrellas
+          const delay = 1200 + Math.random() * 1800;
+          tEnd = Math.max(tEnd, delay + 900);
+          tg.el.animate([
+            { opacity: 0, transform: "scale(.3)" },
+            { opacity: 1, transform: "scale(1)" }
+          ], { duration: 900, delay, easing: "ease-out", fill: "forwards" });
+        }
+      }));
+
+      // Las letras que no hacen falta se disuelven hacia arriba
+      oldWords.forEach(ow => ow.chars.forEach(c => {
+        if (c.used) return;
+        const delay = Math.random() * 1800;
+        tEnd = Math.max(tEnd, delay + 1400);
+        c.el.animate([
+          { opacity: 1, transform: "translateY(0px)" },
+          { opacity: 0, transform: "translateY(-24px)" }
+        ], { duration: 1400, delay, fill: "forwards" });
+      }));
+
+      // Final: el papel se ajusta a la carta nueva
+      setTimeout(() => {
+        head.style.opacity = "0";
+        setTimeout(() => { head.textContent = "Lo que de verdad quería decirte"; head.style.opacity = "1"; }, 450);
+        stage.style.height = nh + "px";
+        setTimeout(() => {
+          oldText.style.display = "none";
+          newText.style.position = "relative";
+          stage.style.height = "auto";
+        }, 1000);
+        letter.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, tEnd + 500);
+    }
+
+    envelope.addEventListener("click", () => {
+      envelope.style.display = "none";
+      letter.classList.add("show");
+      setTimeout(() => btn.classList.add("show"), 1500);
+    });
+
+    btn.addEventListener("click", () => {
+      btn.style.display = "none";
+      letter.scrollIntoView({ behavior: "smooth", block: "start" });
+      oldText.classList.add("glow");            // se iluminan las palabras marcadas con *asteriscos*
+      setTimeout(() => {
+        oldText.classList.remove("glow");
+        morph();
+      }, 2800);
+    });
   }
 
   function setupVoiceBox() {
