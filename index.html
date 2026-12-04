@@ -284,6 +284,28 @@
   .reveal-btn.show{ display:block; animation: fadeUp 1s ease both; }
   .reveal-btn:hover{ background: var(--burdeos); color: var(--paper); transform: translateY(-2px); }
 
+  /* ---------- DÍA 4: EL CIELO FUE TESTIGO ---------- */
+  .cielo-wrap{ position: relative; margin: 1.4rem 0 .4rem; border-radius: 12px; overflow: hidden; box-shadow: 0 14px 30px var(--shadow); }
+  .cielo-canvas{ display:block; width:100%; aspect-ratio: 10 / 9; cursor: pointer; touch-action: manipulation; }
+  .cielo-canvas:focus-visible{ outline: 2px solid var(--oro); outline-offset: -4px; }
+  .cielo-hint{
+    position:absolute; left:0; right:0; bottom: 5%; text-align:center; pointer-events:none;
+    font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 17px; letter-spacing: .1em; color: #fff;
+    text-shadow: 0 1px 8px rgba(0,0,0,.5); animation: cieloPulse 2.4s ease-in-out infinite; transition: opacity .8s ease;
+  }
+  .cielo-hint.hide{ opacity: 0; animation: none; }
+  @keyframes cieloPulse{ 0%,100%{ opacity:.55; } 50%{ opacity:1; } }
+  .cielo-after{ opacity:0; max-height:0; overflow:hidden; text-align:center; transition: opacity 1.6s ease, max-height 1.6s ease; }
+  .cielo-after.show{ opacity:1; max-height: 600px; margin-top: 1.4rem; }
+  .cielo-top{ font-family:'Cormorant Garamond', serif; letter-spacing: .2em; text-transform: uppercase; font-size: 11px; color: var(--burdeos); margin-bottom: .7rem; }
+  .cielo-after p{ font-style: italic; font-size: clamp(16px, 1.7vw, 18px); line-height: 1.7; color: var(--ink); }
+  .cielo-replay{
+    margin-top: 1rem; font-family:'Cormorant Garamond', serif; font-size: 14px; letter-spacing: .08em; padding: .45rem 1.1rem;
+    border-radius: 999px; border: 1px solid var(--hairline); background: transparent; color: var(--ink-soft); cursor:pointer;
+    transition: color .3s ease, border-color .3s ease;
+  }
+  .cielo-replay:hover{ color: var(--burdeos); border-color: var(--burdeos); }
+
   .pocket-tag{
     display:inline-block; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px;
     color: var(--burdeos); border: 1px solid var(--burdeos); border-radius: 20px; padding: 0.2rem 0.9rem; margin-bottom: 1rem;
@@ -471,17 +493,22 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     },
 
     // ============================================================
-    // DÍA 4 — Validar tu vocación (canción) ✏️ EDITA MINUTO Y TÍTULO
+    // DÍA 4 — FIN DE PRÁCTICAS (carta + cielo del 22 de septiembre) ✏️ EDITA LA CARTA
     // ============================================================
-    { day: 4, type: "dinamica", dynamicType: "cancion", pillar: "vocacion",
-      eyebrow: "Validar tu vocación",
-      title: "La canción de hoy",
+    { day: 4, type: "dinamica", dynamicType: "cielo", pillar: "vocacion",
+      eyebrow: "Fin de tus prácticas",
+      title: "El cielo fue testigo",
       bodyHTML: `
-        <p>Hoy no hay carta larga, solo una canción.</p>
-        <p>Escúchala desde el minuto <strong>[[MINUTO EXACTO]]</strong> — esa parte, en concreto, es la que me recuerda a ti cuando te veo volver cansada de prácticas y aun así con ganas de cuidar a alguien más.</p>
-        <p><strong>[[TÍTULO DE LA CANCIÓN — ARTISTA]]</strong></p>
-        <p class="hint-box">✏️ Edita este bloque con tu canción real y, si quieres, añade tu propia frase sobre por qué la elegiste — no hace falta citar la letra.</p>
-      `
+        <p>Hoy se terminan tus prácticas.</p>
+        <p>El primer día llegaste entre nerviosa y emocionada, sin saber muy bien lo que te esperaba ahí dentro. Hoy te vas, y quienes han trabajado contigo no quieren que te vayas. Piensa en lo que significa eso: que quieran tenerte ahí no es un detalle de despedida, es la prueba de que naciste para esto.</p>
+        <p>Lo has hecho increíble. Con la paciencia, el cariño y las ganas con que tratas a todo el mundo, estoy seguro de que cada persona que ha pasado por tus manos se ha sentido cuidada. Eso no lo enseña ningún libro, y tú ya lo traías puesto desde antes de empezar.</p>
+        <p>Y hoy no es un final, es solo un paso más hacia la mejor pediatra que va a existir: a la que todos los niños van a querer ir y que todos los equipos van a querer tener.</p>
+        <p>Hay una mañana que quiero enseñarte: la del 22 de septiembre, hacia las 9, en Zaragoza. Tu primer día. El sol ya había salido y escondía las estrellas, pero estaban ahí. Mira hacia arriba y toca la constelación.</p>
+      `,
+      extra: {
+        captionTop: "Zaragoza · 22 de septiembre · 9:00",
+        caption: "El sol escondía las estrellas esa mañana, pero el cielo ya escuchaba el latido de la médica que acababa de llegar."
+      }
     },
 
     // ============================================================
@@ -865,6 +892,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
           case "rasca": return "✨";
           case "trivia": return "❓";
           case "voz": return "📻";
+          case "cielo": return "🌌";
           case "tiempo": return "💌";
           default: return "•";
         }
@@ -949,6 +977,21 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
         <button class="reveal-btn" id="revealBtn">Revelar lo que de verdad decía</button>`;
     }
 
+    if (d.type === "dinamica" && d.dynamicType === "cielo") {
+      extraHTML = `
+        <div class="cielo-wrap">
+          <canvas class="cielo-canvas" id="cieloCanvas" tabindex="0" role="img"
+            aria-label="El cielo de Zaragoza el 22 de septiembre a las 9:00. Al tocar la constelación, las estrellas dibujan un electrocardiograma con un corazón en mitad del latido, y un monitor lo lee una y otra vez."></canvas>
+          <div class="cielo-hint" id="cieloHint">Toca la constelación ✦</div>
+        </div>
+        <div class="cielo-after" id="cieloAfter">
+          <div class="cielo-top">${d.extra.captionTop}</div>
+          <p>${d.extra.caption}</p>
+          <p class="modal-signature">— ${CONFIG.signOff}</p>
+          <button class="cielo-replay" id="cieloReplay">Volver a verlo</button>
+        </div>`;
+    }
+
     if (d.type === "dinamica" && d.dynamicType === "voz") {
       extraHTML = `
         <div class="radio-box">
@@ -977,6 +1020,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
     if (d.type === "dinamica" && d.dynamicType === "rasca") setupScratch();
     if (d.type === "dinamica" && d.dynamicType === "trivia") setupTrivia(d.extra.questions);
+    if (d.type === "dinamica" && d.dynamicType === "cielo") setupCielo(d.extra);
     if (d.type === "dinamica" && d.dynamicType === "tiempo") setupTiempo(d.extra);
     if (d.type === "especial") setupVoiceBox();
   }
@@ -1237,6 +1281,318 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
         oldText.classList.remove("glow");
         morph();
       }, 2800);
+    });
+  }
+
+  function setupCielo(extra) {
+    // Posiciones REALES (altura y azimut, en grados) del sol y de las estrellas brillantes
+    // sobre Zaragoza el 22/09/2026 a las 9:00 (hora local), calculadas con efemérides.
+    const SKY = {"sun":[12.01,100.52],"stars":[["Adara",19.35,180.33,1.5],["Adhara",19.35,180.33,1.5],["Alcaid",23.73,44.33,1.85],["Alcor",29.75,41.23,3.99],["Alcyone",46.75,261.65,2.85],["Aldebaran",50.32,241.68,0.87],["Alderamin",17.95,344.14,2.45],["Alfirk",25.45,347.27,3.23],["Algieba",42.49,101.69,2.01],["Algol",47.46,289.32,2.09],["Alhena",64.3,192.14,1.93],["Alioth",34.1,42.71,1.76],["Alkaid",23.73,44.33,1.85],["Almach",36.99,297.46,2.1],["Alnilam",43.18,209.25,1.69],["Alnitak",42.89,207.44,1.74],["Alphard",29.26,137.08,1.99],["Alpheratz",10.37,300.12,2.07],["Arneb",27.22,203.42,2.58],["Atlas",47.03,261.26,3.62],["Bellatrix",48.95,217.34,1.64],["Betelgeuse",52.9,207.15,0.45],["Capella",71.11,292.06,0.08],["Caph",29.22,325.19,2.28],["Castor",77.92,141.58,1.58],["Denebola",22.66,90.57,2.14],["Dubhe",49.16,39.52,1.81],["Electra",46.28,262.17,3.72],["Elnath",67.06,242.85,1.65],["Eltanin",4.17,9.89,2.24],["Etamin",4.17,9.89,2.24],["Hamal",27.72,277.92,2.01],["Kochab",32.99,16.92,2.07],["Maia",46.6,262.28,3.87],["Megrez",39.43,43.96,3.32],["Menkalinan",78.69,291.96,1.9],["Menkar",25.38,251.73,2.54],["Merak",49.15,47.74,2.34],["Merope",46.45,261.69,4.14],["Mintaka",43.63,211.06,2.25],["Mirach",24.54,296.99,2.07],["Mirfak",52.5,301.59,1.79],["Mirzam",29.77,190.2,1.98],["Mizar",29.88,41.4,2.23],["Naos",7.02,167.84,2.21],["Nihal",24.1,203.52,2.81],["Phecda",41.33,49.36,2.41],["Polaris",41.98,359.28,1.97],["Pollux",73.42,142.03,1.16],["Procyon",52.45,163.68,0.4],["Regulus",39.31,111.92,1.36],["Rigel",34.65,212.24,0.18],["Saiph",36.09,202.16,2.07],["Schedar",31.42,320.1,2.24],["Sirius",31.5,184.15,-1.44],["Sirrah",10.37,300.12,2.07],["Taygeta",46.55,262.52,4.3],["Thuban",30.6,29.03,3.67],["Vindemiatrix",6.72,81.48,2.85],["Wezen",21.89,177.98,1.83],["Zaurak",20.83,227.87,2.97]]};
+
+    const canvas = document.getElementById("cieloCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const hint = document.getElementById("cieloHint");
+    const after = document.getElementById("cieloAfter");
+    const replay = document.getElementById("cieloReplay");
+    const W = 100, H = 90, HORIZON = 80, AZ0 = 135, SPAN = 80;
+    const REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+    const rng = seed => () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+    const rand = rng(2209);
+    const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+    const smooth = x => x * x * (3 - 2 * x);
+    const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const mix = (a, b, n) => a + (b - a) * n;
+    const mixC = (c1, c2, n) => "rgb(" + Math.round(mix(c1[0], c2[0], n)) + "," + Math.round(mix(c1[1], c2[1], n)) + "," + Math.round(mix(c1[2], c2[2], n)) + ")";
+    const rad = a => a * Math.PI / 180;
+    const TAU = Math.PI * 2;
+
+    // ---------- cielo real: proyección altura/azimut -> lienzo ----------
+    const proj = (alt, az) => {
+      const da = ((az - AZ0 + 540) % 360) - 180;
+      return [(da / SPAN + 0.5) * W, HORIZON * (1 - alt / 90)];
+    };
+    const SUN = proj(SKY.sun[0], SKY.sun[1]);
+    const real = SKY.stars.map(s => {
+      const p = proj(s[1], s[2]);
+      return { x: p[0], y: p[1], r: clamp(0.25 + (2 - s[3]) * 0.12, 0.3, 0.75), ph: rand() * 6.28 };
+    }).filter(s => s.x > 1 && s.x < W - 1 && s.y > 1 && s.y < HORIZON - 4);
+    const dust = [];   // polvo de estrellas tenue (decorativo)
+    for (let i = 0; i < 95; i++) dust.push({ x: rand() * W, y: rand() * (HORIZON - 6), r: 0.12 + rand() * 0.2, ph: rand() * 6.28 });
+
+    // ---------- la escena: un electrocardiograma que las estrellas trazan y un monitor que lo lee sin parar ----------
+    const parse = d => {
+      const tk = d.match(/[MLCQZ]|-?\d*\.?\d+/g), pts = [];
+      let i = 0, cmd = "L", cx = 0, cy = 0, sx = 0, sy = 0;
+      const num = () => parseFloat(tk[i++]);
+      const bez = f => { for (let k = 1; k <= 40; k++) pts.push(f(k / 40)); };
+      while (i < tk.length) {
+        if (/[MLCQZ]/.test(tk[i])) cmd = tk[i++];
+        if (cmd === "M") { cx = num(); cy = num(); sx = cx; sy = cy; pts.push([cx, cy]); cmd = "L"; }
+        else if (cmd === "L") { cx = num(); cy = num(); pts.push([cx, cy]); }
+        else if (cmd === "C") {
+          const x1 = num(), y1 = num(), x2 = num(), y2 = num(), x = num(), y = num(), ax = cx, ay = cy;
+          bez(u => { const v = 1 - u; return [v * v * v * ax + 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u * x, v * v * v * ay + 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u * y]; });
+          cx = x; cy = y;
+        } else if (cmd === "Z") { pts.push([sx, sy]); cx = sx; cy = sy; i++; }
+      }
+      return pts;
+    };
+    const resample = (pts, step) => {
+      const out = [pts[0]]; let acc = 0;
+      for (let k = 1; k < pts.length; k++) {
+        let a = pts[k - 1], b = pts[k], seg = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        while (acc + seg >= step) {
+          const f = (step - acc) / seg; a = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+          out.push(a); seg = Math.hypot(b[0] - a[0], b[1] - a[1]); acc = 0;
+        }
+        acc += seg;
+      }
+      return out;
+    };
+    const f1 = v => (Math.round(v * 100) / 100);
+
+    // El trazo: línea plana, picos y valles, y un corazón en mitad del latido (a la derecha se repite en espejo).
+    const B = 50, KH = 0.19, HC = [50, B - 11];
+    const hp = (x, y) => f1(50 + x * KH) + " " + f1(B + y * KH);
+    const hn = (x, y, big) => [50 + x * KH, B + y * KH, big];
+    const LP = [[3, 0], [15.4, 0], [17.6, -6.1], [19.4, 5.6], [22.9, -16.9], [26.4, 11.5], [30.1, -6.3], [31.7, 4.3], [33.5, 0], [44.8, 0]]
+      .map((p, i, a) => i === a.length - 1 ? p : [3 + (p[0] - 3) * 0.93, p[1]]);
+    const sx = x => 3 + (x - 3) * 0.93;
+    const RP = LP.slice().reverse().map(p => [100 - p[0], p[1]]);
+    const pl = a => "M" + a.map(p => f1(p[0]) + " " + f1(B + p[1])).join("L");
+    const SH = [
+      { g: 0, d: pl(LP), keys: [[3, B], [sx(17.6), B - 6.1], [sx(19.4), B + 5.6], [sx(22.9), B - 16.9, 1], [sx(26.4), B + 11.5, 1], [sx(30.1), B - 6.3], [sx(31.7), B + 4.3]] },
+      { g: 1, d: "M" + hp(-27.5, -4) + "L" + hp(-85, -60) + "C" + hp(-105, -85) + " " + hp(-98, -140) + " " + hp(-55, -144) +
+                 "C" + hp(-25, -146) + " " + hp(-8, -128) + " " + hp(0, -122) + "C" + hp(8, -128) + " " + hp(25, -146) + " " + hp(55, -144) +
+                 "C" + hp(98, -140) + " " + hp(105, -85) + " " + hp(85, -60) + "L" + hp(27.5, -4),
+        keys: [hn(-27.5, -4), hn(-85, -60), hn(-55, -144, 1), hn(0, -122, 1), hn(55, -144, 1), hn(85, -60), hn(27.5, -4)] },
+      { g: 0, d: pl(RP), keys: [[97, B], [100 - sx(17.6), B - 6.1], [100 - sx(19.4), B + 5.6], [100 - sx(22.9), B - 16.9, 1], [100 - sx(26.4), B + 11.5, 1], [100 - sx(30.1), B - 6.3], [100 - sx(31.7), B + 4.3]] }
+    ];
+    const dots = [], chords = [];
+    let total = 0;
+    SH.forEach(sh => { sh.pts = resample(parse(sh.d), sh.g ? 0.5 : 0.65); total += sh.pts.length; });
+    let idx = 0;
+    SH.forEach(sh => {
+      const base = dots.length;
+      sh.pts.forEach(p => dots.push({ tx: p[0], ty: p[1], anchor: false, big: false, cls: sh.g, s: idx++ / total, r: (sh.g ? 0.2 : 0.16) + rand() * 0.1, ph: rand() * 6.28 }));
+      const mark = (i, big, small) => { const d = dots[base + i]; d.anchor = true; d.big = big; d.r = big ? 0.85 + rand() * 0.2 : (small ? 0.3 : 0.45 + rand() * 0.2); };
+      sh.keys.forEach(kp => {
+        let bi = 0, bd = 1e9;
+        sh.pts.forEach((p, k) => { const dd = (p[0] - kp[0]) * (p[0] - kp[0]) + (p[1] - kp[1]) * (p[1] - kp[1]); if (dd < bd) { bd = dd; bi = k; } });
+        mark(bi, !!kp[2], false);
+      });
+      for (let k = 10; k < sh.pts.length; k += (sh.g ? 24 : 20)) {
+        let near = false;
+        for (let j = Math.max(0, k - 6); j <= Math.min(sh.pts.length - 1, k + 6); j++) if (dots[base + j].anchor) near = true;
+        if (!near) mark(k, false, true);
+      }
+      let prev = null;
+      dots.slice(base).forEach(d => { if (d.anchor) { if (prev) chords.push([prev, d]); prev = d; } });
+    });
+    let dipDot = dots[0], dipD = 1e9;
+    dots.forEach(d => { const dd = Math.hypot(d.tx - 50, d.ty - (B - 122 * KH)); if (dd < dipD) { dipD = dd; dipDot = d; } });
+    const S_DIP = dipDot.s;                                // en qué punto del trazo está el centro del corazón
+
+    // el cielo de partida: un mapa estelar con figuras de constelación
+    const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    const decor = [];                                      // estrellas de adorno que se quedan de fondo
+    for (let i = 0; i < 46; i++) decor.push({ sx: 3 + rand() * 94, sy: 3 + rand() * 78, r: 0.3 + rand() * 0.3, ph: rand() * 6.28, halo: rand() < 0.12 });
+    for (let i = 0; i < 110; i++) decor.push({ sx: 2 + rand() * 96, sy: 2 + rand() * 80, r: 0.13 + rand() * 0.1, ph: rand() * 6.28 });
+    const figLines = [], order = shuffle(dots.filter(d => d.anchor).concat(decor.slice(0, 46)));
+    for (let q = 0; q < order.length;) {
+      const m = Math.min(order.length - q, 3 + Math.floor(rand() * 4));
+      let x = 8 + rand() * 84, y = 6 + rand() * 72, ang = rand() * TAU;
+      for (let j = 0; j < m; j++) {
+        const a = order[q + j]; a.sx = x; a.sy = y;
+        if (j) figLines.push([order[q + j - 1], a]);
+        ang += (rand() - 0.5) * 2.2; const st = 5 + rand() * 9;
+        x = clamp(x + Math.cos(ang) * st, 4, 96); y = clamp(y + Math.sin(ang) * st, 5, 80);
+      }
+      q += m;
+    }
+    dots.forEach(p => {
+      if (p.sx === undefined) { p.sx = 2 + rand() * 96; p.sy = 2 + rand() * 80; }
+      p.delay = 1.3 + p.s * 3.1; p.dur = 1.4 + rand() * 0.6;
+      const dx = p.tx - p.sx, dy = p.ty - p.sy, len = Math.hypot(dx, dy) || 1, off = (rand() - 0.5) * 22;
+      p.cx = (p.sx + p.tx) / 2 - dy / len * off; p.cy = (p.sy + p.ty) / 2 + dx / len * off;
+    });
+    decor.forEach(d => { d.tx = d.sx; d.ty = d.sy; d.delay = 99; d.dur = 1; d.cx = d.sx; d.cy = d.sy; });
+    const posOf = (p, t) => {
+      const u = ease(clamp((t - p.delay) / p.dur)), v = 1 - u;
+      return [v * v * p.sx + 2 * v * u * p.cx + u * u * p.tx, v * v * p.sy + 2 * v * u * p.cy + u * u * p.ty, u];
+    };
+
+    // ---------- horizonte de día: tejados de Zaragoza y la Basílica del Pilar (se apaga con la noche) ----------
+    const rb = rng(77), buildings = [];
+    for (let x = 0; x < W;) { const w = 2.5 + rb() * 4, h = 1.2 + rb() * 3.4; buildings.push({ x: x, w: w, h: h }); x += w; }
+    function skyline(n) {
+      if (n >= 1) return;
+      ctx.save(); ctx.globalAlpha = 1 - n; ctx.fillStyle = "rgb(62,52,86)";
+      buildings.forEach(b => ctx.fillRect(b.x, HORIZON - b.h, b.w + 0.2, b.h + 20));
+      ctx.save(); ctx.translate(0.5, HORIZON); ctx.scale(0.62, 0.62); ctx.translate(-66, -HORIZON);
+      ctx.fillRect(66, HORIZON - 7, 30, 8);
+      [66, 93].forEach(x => {
+        ctx.fillRect(x, HORIZON - 20, 3, 14);
+        ctx.beginPath(); ctx.arc(x + 1.5, HORIZON - 20, 2.2, Math.PI, 0); ctx.fill();
+        ctx.fillRect(x + 1.25, HORIZON - 26, 0.5, 5);
+      });
+      [[73, 2.3], [77, 2.3], [81, 3.6], [85, 2.3], [89, 2.3]].forEach(d => {
+        ctx.beginPath(); ctx.arc(d[0], HORIZON - 7, d[1], Math.PI, 0); ctx.fill();
+        ctx.fillRect(d[0] - 0.35, HORIZON - 7 - d[1] - 1.6, 0.7, 1.8);
+      });
+      ctx.restore();
+      ctx.fillRect(0, HORIZON, W, H - HORIZON);
+      ctx.restore();
+    }
+
+    // ---------- animación ----------
+    let t0 = null, done = false;
+    const RING = [[24, .07], [37, .1], [50, .12], [50.8, .06]];
+    const SWEEP = 5.2, CYC = 6.2, FORM_END = REDUCE ? 6.4 / 3.3 : 6.4;
+    const lubdub = b => Math.exp(-Math.pow((b - 0.08) / 0.09, 2)) + 0.7 * Math.exp(-Math.pow((b - 0.34) / 0.1, 2));
+    function draw(now) {
+      const dpr = window.devicePixelRatio || 1;
+      const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      if (canvas.width !== w) { canvas.width = w; canvas.height = Math.round(w * H / W); }
+      const sc = canvas.width / W;
+      ctx.setTransform(sc, 0, 0, sc, 0, 0);
+      const raw = t0 === null ? -1 : (now - t0) / 1000;
+      const t = raw < 0 ? -1 : raw * (REDUCE ? 3.3 : 1);
+      const n = t < 0 ? 0 : smooth(clamp(t / 2.4));          // 0 = mañana, 1 = noche estrellada
+      const tw = (ph, sp) => 0.8 + 0.2 * Math.sin(now / 1000 * sp + ph);
+
+      const g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, mixC([88, 138, 206], [10, 14, 32], n));
+      g.addColorStop(0.7, mixC([190, 214, 236], [14, 19, 42], n));
+      g.addColorStop(1, mixC([248, 222, 172], [19, 24, 50], n));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      if (n > 0) {
+        const rg = ctx.createRadialGradient(50, 46, 0, 50, 46, 56);
+        rg.addColorStop(0, "rgba(38,50,108," + (0.34 * n) + ")"); rg.addColorStop(1, "rgba(38,50,108,0)");
+        ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+        ctx.lineWidth = 0.14;
+        RING.forEach(r => { ctx.strokeStyle = "rgba(190,205,255," + (r[1] * n) + ")"; ctx.beginPath(); ctx.arc(50, 46, r[0], 0, TAU); ctx.stroke(); });
+      }
+      if (n < 1) {                                            // el sol de las 9:00
+        const a = 1 - n, sg = ctx.createRadialGradient(SUN[0], SUN[1], 0, SUN[0], SUN[1], 24);
+        sg.addColorStop(0, "rgba(255,244,200," + (0.95 * a) + ")");
+        sg.addColorStop(0.25, "rgba(255,226,150," + (0.45 * a) + ")");
+        sg.addColorStop(1, "rgba(255,226,150,0)");
+        ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "rgba(255,250,230," + a + ")";
+        ctx.beginPath(); ctx.arc(SUN[0], SUN[1], 2.4, 0, TAU); ctx.fill();
+      }
+      real.forEach(s => {                                     // estrellas reales, tapadas por la luz
+        const a = (0.2 + 0.6 * n) * tw(s.ph, 1.2);
+        ctx.fillStyle = "rgba(228,236,255," + a + ")";
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r * 0.85, 0, TAU); ctx.fill();
+      });
+      skyline(n);
+
+      const vis = 0.2 + 0.8 * n, rmin = 0.85 / sc;
+      decor.forEach(d => {                                    // estrellas de adorno del mapa estelar
+        const a = vis * tw(d.ph, 1.3) * 0.8;
+        if (d.halo) { ctx.fillStyle = "rgba(170,186,240," + (0.14 * a) + ")"; ctx.beginPath(); ctx.arc(d.sx, d.sy, d.r * 3, 0, TAU); ctx.fill(); }
+        ctx.fillStyle = "rgba(235,240,255," + a + ")";
+        ctx.beginPath(); ctx.arc(d.sx, d.sy, Math.max(d.r, rmin), 0, TAU); ctx.fill();
+      });
+      const idle = clamp(1 - Math.max(t, 0) / 1.2);           // 1 en reposo, 0 tras el toque
+      if (idle > 0) {
+        ctx.strokeStyle = "rgba(235,240,255," + (0.75 * (0.7 + 0.3 * n) * idle) + ")"; ctx.lineWidth = 0.13; ctx.beginPath();
+        figLines.forEach(l => { const a = l[0].delay === 99 ? [l[0].sx, l[0].sy] : posOf(l[0], t), b = l[1].delay === 99 ? [l[1].sx, l[1].sy] : posOf(l[1], t); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); });
+        ctx.stroke();
+      }
+
+      // el monitor: la lectura recorre el trazo una y otra vez, y el corazón late al pasar por él
+      const scanT = raw - FORM_END;
+      let Se = -1, beat = -1;
+      if (scanT >= 0) {
+        const tc = scanT % CYC; Se = tc / SWEEP;
+        const b = tc - SWEEP * S_DIP; if (b >= 0 && b < 1.5) beat = b;
+      }
+      const amp = beat >= 0 ? lubdub(beat) : 0;
+      const rest = smooth(clamp((t - 5) / 2));
+      if (rest > 0) {
+        const bg = ctx.createRadialGradient(HC[0], HC[1], 0, HC[0], HC[1], 22);
+        bg.addColorStop(0, "rgba(255,130,160," + (0.09 * rest) + ")"); bg.addColorStop(1, "rgba(255,130,160,0)");
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      }
+      const k = 1 + (REDUCE ? 0 : 0.07 * amp);
+      if (amp > 0.01) {
+        const hg = ctx.createRadialGradient(HC[0], HC[1], 0, HC[0], HC[1], 24);
+        hg.addColorStop(0, "rgba(255,120,150," + (0.26 * Math.min(1, amp)) + ")"); hg.addColorStop(1, "rgba(255,120,150,0)");
+        ctx.fillStyle = hg; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(255,170,190," + (0.4 * Math.pow(1 - beat / 1.5, 2)) + ")"; ctx.lineWidth = 0.25;
+        ctx.beginPath(); ctx.arc(HC[0], HC[1], 7 + beat * 26, 0, TAU); ctx.stroke();
+      }
+      const place = (p, tt) => {
+        const q = posOf(p, tt);
+        if (p.cls === 1 && q[2] >= 1) { q[0] = HC[0] + (q[0] - HC[0]) * k; q[1] = HC[1] + (q[1] - HC[1]) * k; }
+        return q;
+      };
+      const boostOf = p => { if (Se < 0) return 0; const dd = Se - p.s; return dd >= 0 ? Math.exp(-dd * 8) : 0; };
+      const cp = smooth(clamp((t - 4.6) / 2.4));              // los hilos finos que unen las estrellas del trazo
+      if (cp > 0) {
+        ctx.strokeStyle = "rgba(225,232,255," + (0.32 * cp) + ")"; ctx.lineWidth = 0.12; ctx.beginPath();
+        chords.forEach(l => {
+          const a = place(l[0], t), b = place(l[1], t);
+          if (l[0].cls === 1) return;
+          ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]);
+        });
+        ctx.stroke();
+      }
+      dots.forEach(p => {                                     // los puntos del trazo
+        if (p.anchor) return;
+        const q = place(p, t), bo = q[2] >= 1 ? boostOf(p) : 0, rose = p.cls === 1;
+        const a = Math.min(1, vis * (q[2] < 1 ? 0.45 : 0.72 + 0.28 * bo));
+        ctx.fillStyle = "rgba(" + (rose ? "255,186,200" : "232,238,255") + "," + a + ")";
+        ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(p.r * (1 + bo * 0.8), rmin), 0, TAU); ctx.fill();
+      });
+      dots.forEach(p => {                                     // las estrellas brillantes
+        if (!p.anchor) return;
+        const q = place(p, t), bo = q[2] >= 1 ? boostOf(p) : 0, a = Math.min(1, vis * tw(p.ph, 1.5) + 0.6 * bo), rose = p.cls === 1;
+        if (p.big || bo > 0.2) {
+          ctx.fillStyle = "rgba(" + (rose ? "255,150,175" : "170,186,240") + "," + (0.16 * a * (1 + 1.4 * bo)) + ")";
+          ctx.beginPath(); ctx.arc(q[0], q[1], p.r * 3 * (1 + 0.6 * bo), 0, TAU); ctx.fill();
+        }
+        ctx.fillStyle = "rgba(" + (rose ? "255,214,222" : "255,255,255") + "," + a + ")";
+        ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(p.r * (1 + 0.5 * bo), rmin), 0, TAU); ctx.fill();
+      });
+      if (Se >= 0 && Se <= 1) {                               // la cabeza lectora
+        const hd = dots[Math.min(dots.length - 1, Math.floor(Se * dots.length))], q = place(hd, t);
+        const hg2 = ctx.createRadialGradient(q[0], q[1], 0, q[0], q[1], 5);
+        hg2.addColorStop(0, "rgba(255,255,255,0.55)"); hg2.addColorStop(1, "rgba(200,215,255,0)");
+        ctx.fillStyle = hg2; ctx.beginPath(); ctx.arc(q[0], q[1], 5, 0, TAU); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(q[0], q[1], 0.9, 0, TAU); ctx.fill();
+      }
+
+      if (t > 7.4 && !done) { done = true; after.classList.add("show"); }
+    }
+    function frame(now) {
+      if (!canvas.isConnected) return;                        // se cerró la ventana
+      draw(now);
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    function start() {
+      if (t0 !== null) return;
+      t0 = performance.now();
+      hint.classList.add("hide");
+    }
+    canvas.addEventListener("pointerdown", start);
+    canvas.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); start(); } });
+    replay.addEventListener("click", () => {
+      t0 = null; done = false;
+      after.classList.remove("show");
+      hint.classList.remove("hide");
     });
   }
 
