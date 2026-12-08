@@ -434,6 +434,39 @@
   .bil-after{ margin-top: 1.1rem; font-style: italic; font-size: 15px; color: var(--ink-soft); text-align:center; opacity:0; transition: opacity 1.4s ease; }
   .bil-after.on{ opacity:1; }
 
+  /* ---- Día 7: interruptor de bolsillo ---- */
+  .int{ margin: 1.4rem 0 .4rem; }
+  .int-q{ text-align:center; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: clamp(20px, 2.8vw, 24px); color: var(--burdeos); }
+  .int-sub{ text-align:center; font-size: 13px; letter-spacing:.06em; color: var(--ink-soft); margin: .3rem 0 1.2rem; }
+  .int-item{ margin-bottom: .85rem; border: 1px solid var(--hairline); border-radius: 14px; background: #fffaf0; overflow:hidden; transition: border-color .4s ease, box-shadow .4s ease; }
+  .int-item.on{ border-color: var(--burdeos); box-shadow: 0 10px 24px var(--shadow); }
+  .int-btn{
+    width:100%; display:flex; align-items:center; gap:.85rem; padding: .95rem 1rem; background: transparent; border:0; cursor:pointer; text-align:left;
+    font-family:'Cormorant Garamond', serif; font-size: clamp(19px, 2.5vw, 22px); font-weight:600; color: var(--burdeos); transition: background .4s ease, color .4s ease;
+  }
+  .int-btn:hover{ background: rgba(124,45,58,.06); }
+  .int-item.on .int-btn{ background: var(--burdeos); color: var(--paper); }
+  .int-ico{ font-size: 1.55rem; flex:none; line-height:1; }
+  .int-label{ flex:1; line-height:1.15; }
+  .int-label small{ display:block; font-size: 13px; font-weight:400; font-style: italic; opacity:.78; margin-top:.15rem; letter-spacing:.02em; }
+  .int-sw{ flex:none; position:relative; width:46px; height:26px; border-radius:999px; background: #d9cfbb; box-shadow: inset 0 1px 3px rgba(0,0,0,.22); transition: background .45s ease, box-shadow .45s ease; }
+  .int-sw::after{ content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
+  .int-item.on .int-sw{ background: var(--oro); box-shadow: 0 0 14px rgba(233,198,78,.85), inset 0 1px 2px rgba(0,0,0,.15); }
+  .int-item.on .int-sw::after{ transform: translateX(20px); }
+  .int-body{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .7s ease; }
+  .int-item.on .int-body{ grid-template-rows: 1fr; }
+  .int-inner{ overflow:hidden; min-height:0; }
+  .int-pad{ padding: 1.3rem 1.15rem 1.4rem; opacity:0; transition: opacity .9s ease .2s; }
+  .int-item.on .int-pad{ opacity:1; }
+  .int-pad p{ line-height: 1.8; margin-bottom: .9rem; font-size: clamp(16px, 1.7vw, 18px); }
+  .int-ex{ background: var(--paper-deep); border-left: 3px solid var(--oro); border-radius: 0 10px 10px 0; padding: .95rem 1rem 1rem; margin: 1.2rem 0; }
+  .int-ex b{ display:block; font-family:'Cormorant Garamond', serif; font-style: italic; font-weight:600; font-size: 1.15rem; color: var(--burdeos); margin-bottom: .45rem; }
+  .int-ex ol{ margin-left: 1.15rem; }
+  .int-ex li{ line-height: 1.7; margin-bottom: .45rem; font-size: clamp(15px, 1.6vw, 17px); }
+  .int-verse{ text-align:center; margin-top: 1.3rem; padding-top: 1.2rem; border-top: 1px solid var(--hairline); }
+  .int-verse blockquote{ font-family:'Cormorant Garamond', serif; font-style: italic; font-size: clamp(19px, 2.3vw, 22px); line-height: 1.55; color: var(--burdeos); }
+  .int-ref{ margin-top: .7rem; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+
   .pocket-tag{
     display:inline-block; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px;
     color: var(--burdeos); border: 1px solid var(--burdeos); border-radius: 20px; padding: 0.2rem 0.9rem; margin-bottom: 1rem;
@@ -748,16 +781,135 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     },
 
     // ============================================================
-    // DÍA 8 — Desarmar comparaciones (carta de bolsillo)
+    // DÍA 8 — Interruptor de bolsillo (martes) ✏️ EDITA
+    //   Tres botones según lo que sienta hoy; cada uno abre su "antídoto" con un versículo (Reina-Valera 1960) al final.
     // ============================================================
-    { day: 8, type: "dinamica", dynamicType: "carta", pillar: "comparaciones",
+    { day: 8, type: "dinamica", dynamicType: "interruptor", pillar: "comparaciones",
       eyebrow: "Desarmar comparaciones",
-      title: "Ábreme cuando te sientas insuficiente",
+      title: "Tu interruptor de bolsillo",
       bodyHTML: `
-        <p class="pocket-tag">Carta de bolsillo</p>
-        <p>Si hoy alguien dijo algo, o simplemente el espejo dijo algo, y sentiste que no llegas: no es verdad. Insuficiente es una palabra que no te queda, nunca te quedó.</p>
-        <p>Lo que a otros les parece "demasiado" en ti — tu forma de sentir fuerte, de cuidar fuerte, de querer fuerte — es exactamente lo que a mí me sostiene. No le bajes el volumen a eso por nadie.</p>
-      `
+        <p>Martes. Sin párrafo cerrado, sin discurso aprendido: te dejo un interruptor de bolsillo. Pulsa lo que hoy te está haciendo ruido y se enciende tu antídoto.</p>
+        <p>Y si mañana, o dentro de un mes, lo que sientes es otra cosa, vuelve a abrir este día: todos siguen aquí, y funcionan siempre.</p>
+      `,
+      extra: {
+        question: "¿Qué es lo que hoy te está haciendo ruido?",
+        sub: "Pulsa el interruptor que más se parezca a hoy",
+        options: [
+          { icon: "🌪️", label: "Mi cabeza no para", sub: "agobio, nervios, mil cosas a la vez",
+            paras: [
+              `Lo sé, ${CONFIG.herName}. Hay días en que la cabeza va a mil por hora, con veinte pestañas abiertas y ninguna se cierra: los pendientes, el futuro, lo que falta, lo que podría salir mal. Y encima te exiges tener la calma de quien no siente nada. Ese ruido no significa que estés fallando; significa que te importan muchas cosas a la vez, y tu corazón es lo bastante grande para cargar con todas.`,
+              `Pero fíjate en algo: no tienes que resolver hoy todo lo que te preocupa. Solo este momento. Y este momento, casi siempre, es mucho más pequeño que el ruido que lo rodea. Ya has cruzado semanas que parecían imposibles, con los nervios en la puerta del primer día y la ilusión y el miedo agarrados de la mano. Mira dónde estás ahora. Lo que hoy te aprieta tiene el mismo final que aquello: lo vas a atravesar, y lo vas a hacer bien.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · tres minutos",
+            steps: [
+              "Deja el móvil un momento y apoya los dos pies en el suelo. Siente el peso de tu cuerpo, quieta, sin hacer nada.",
+              "Respira por la nariz contando hasta cuatro, sostén el aire otros cuatro y suéltalo despacio contando hasta seis. Repítelo cinco veces.",
+              "Coge un papel y escribe una sola cosa, solo una, que sí puedes hacer hoy. Todo lo demás tiene su propio día, y mañana también llega."
+            ],
+            closing: "Y mientras tanto, yo estoy aquí. No hace falta que lo entiendas todo ni que lo expliques bien: basta con que me digas «hoy hay ruido» y me quedo contigo al otro lado. Respira, amor. No estás sola en esto.",
+            verse: { text: "Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios en toda oración y ruego, con acción de gracias. Y la paz de Dios, que sobrepasa todo entendimiento, guardará vuestros corazones y vuestros pensamientos en Cristo Jesús.", ref: "Filipenses 4:6-7 · Reina-Valera 1960" } },
+
+          { icon: "🪞", label: "No me siento suficiente", sub: "dudas, inseguridad, comparaciones",
+            paras: [
+              `A veces la voz más dura que escuchas es la tuya. Se mira en el espejo con lupa, se compara con todas las demás, recuerda cada error y se calla cada acierto. Y como habla con tu propia voz, parece la verdad. No lo es. Es una voz cansada que se aprendió un guion viejo y lo repite sin pensar.`,
+              `Yo te veo desde otro sitio, ${CONFIG.herName}, y desde aquí lo que hay es una mujer que está aprendiendo a cuidar de los demás sin dejar de ser dulce, que no se rinde cuando algo cuesta, que le da cariño a quien lo necesita y que, cuando se ríe de verdad, le cambia el clima a una habitación entera. Nadie que no fuera suficiente haría todo eso. No le debes nada a ningún estándar: ya llegaste, y todavía vienes con más.`,
+              `Y no lo digo solo yo. Así habla la Biblia de cómo fuiste hecha: con intención, con cuidado, con detalle. Nada en ti es un descuido.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · cinco minutos",
+            steps: [
+              "Escribe tres cosas que hiciste bien esta semana, por pequeñas que parezcan: un trato amable, una tarea terminada, un día en que no te rendiste.",
+              "Mírate un momento en el espejo y dite en voz alta lo que me dirías tú a mí si yo estuviera así: «lo estás haciendo bien, y te quiero».",
+              "Mándame un mensaje que diga «necesito que me veas», y te cuento todo lo que veo yo."
+            ],
+            closing: "Mírate desde mis ojos, aunque sea un minuto. Verás a la mujer de la que me enamoré, y no ha cambiado ni un poquito: sigue siendo preciosa por dentro y por fuera.",
+            verse: { text: "Te alabaré; porque formidables, maravillosas son tus obras; estoy maravillado, y mi alma lo sabe muy bien.", ref: "Salmos 139:14 · Reina-Valera 1960" } },
+
+          { icon: "🌙", label: "Estoy cansada", sub: "sin fuerzas, sin ganas, con el ánimo bajo",
+            paras: [
+              `Hay un cansancio que no se quita durmiendo: el de seguir, y seguir, y seguir, aunque nadie lo vea. Si hoy tienes el ánimo por los suelos y las ganas de casi todo apagadas, no es pereza ni es debilidad. Es tu cuerpo y tu corazón diciéndote, con toda la razón, que han dado mucho.`,
+              `Hoy tienes permiso para hacer lo mínimo. Lo mínimo bien hecho también cuenta, y descansar no es abandonar el camino: es el tramo del camino donde se recuperan las fuerzas. Las mujeres que llegan lejos no son las que nunca se cansan, son las que saben parar a tiempo y volver a levantarse. Y tú ya sabes levantarte, ${CONFIG.herName}: me lo has demostrado cada mañana, incluso en las que costaba.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · lo mínimo de hoy",
+            steps: [
+              "Prepárate algo calentito (un té, un chocolate, lo que te apetezca) y bébelo despacio, sin pantalla delante.",
+              "Elige una sola tarea pequeña, solo una, y hazla. Lo demás puede esperar a que haya fuerzas, y no se va a caer el mundo por eso.",
+              "Si puedes, túmbate diez minutos con los ojos cerrados y piensa en algo bonito. Si la cabeza se te va hacia mí, mejor."
+            ],
+            closing: "Te abrazo desde aquí, fuerte y sin prisa. Descansa. Mañana el día también será tuyo.",
+            verse: { text: "Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.", ref: "San Mateo 11:28 · Reina-Valera 1960" } },
+
+          { icon: "🫂", label: "Me siento sola", sub: "la distancia, el vacío, echar de menos",
+            paras: [
+              `Hay noches en que la casa está llena de ruido y aun así te sientes sola. Y hay otras en que echas de menos a alguien con un dolor casi físico. Si hoy es una de esas, ${CONFIG.herName}, no hay nada raro en ti: sentir soledad no es debilidad, es la prueba de que tu corazón sabe querer de verdad y de que necesita un sitio donde apoyarse.`,
+              `Quiero que sepas algo: la distancia solo mide kilómetros, nunca cariño. Aunque no esté a tu lado, sigo pensando en ti en mitad del día, sigo guardándote en cada plan y sigo contando los días hasta volver a verte. Estar lejos no es estar ausente. Cada vez que ese vacío te apriete, imagina una mano entrelazada a la tuya, porque es exactamente donde está la mía.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · para acortar la distancia",
+            steps: [
+              "Abre una conversación contigo misma: escribe en un papel «hoy me siento sola porque…» y termina la frase con total sinceridad.",
+              "Llama o escribe a alguien que te quiera, aunque sea para decir una tontería. Estar acompañada no siempre necesita grandes razones.",
+              "Y si quieres, mándame un solo emoji, 🫂. Sabré lo que significa y te contesto en cuanto lo vea."
+            ],
+            closing: "No eres una mujer sola: eres una mujer querida, aunque ahora mismo no se note. Y cada vez que lo dudes, vuelve aquí.",
+            verse: { text: "No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia.", ref: "Isaías 41:10 · Reina-Valera 1960" } },
+
+          { icon: "🔥", label: "Estoy enfadada", sub: "frustración, rabia, ganas de gritar",
+            paras: [
+              `Enfadarse no te hace mala persona ni difícil, ${CONFIG.herName}. El enfado es una alarma: te avisa de que algo te ha dolido, de que algo no es justo o de que has aguantado más de lo que debías. Lo importante no es que no lo sientas, sino qué haces con él.`,
+              `Tienes derecho a estar molesta, a necesitar un rato, a no responder todavía. Y también tienes derecho a soltarlo sin hacerte daño a ti ni a nadie. Detrás de casi cada enfado hay algo más suave que pide atención: cansancio, miedo, o ganas de que alguien te escuche. Si es conmigo, dímelo con toda confianza. Prefiero mil veces escucharte enfadada que verte callar lo que sientes.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · soltar la presión",
+            steps: [
+              "Antes de contestar nada, respira hondo tres veces y cuenta hasta diez. Que pase la primera ola.",
+              "Descárgalo con el cuerpo: camina rápido cinco minutos, estruja una almohada o sacude las manos con fuerza. El enfado necesita salir por algún lado.",
+              "Cuando baje, ponle nombre a lo que había debajo: «me dolió que…», «necesito que…». Eso sí se puede arreglar."
+            ],
+            closing: "Estoy de tu lado, incluso cuando estás enfadada. Cuando quieras hablarlo, aquí me tienes, sin juzgarte y sin prisa.",
+            verse: { text: "Airaos, pero no pequéis; no se ponga el sol sobre vuestro enojo.", ref: "Efesios 4:26 · Reina-Valera 1960" } },
+
+          { icon: "🌫️", label: "Tengo miedo", sub: "al futuro, a fallar, a lo que no controlo",
+            paras: [
+              `El miedo aparece justo cuando algo te importa mucho. Nadie teme por lo que no le importa. Así que, si hoy tienes miedo al futuro, a equivocarte, a no estar a la altura o a todo lo que no depende de ti, tómalo como una señal de lo grande que es lo que quieres lograr.`,
+              `Tú vas a ser una gran profesional, ${CONFIG.herName}, y también ya eres una gran persona. Recuerda cuántas veces has sentido miedo y aun así diste el paso. Ser valiente no es no sentir miedo: es caminar con él al lado y no soltar la dirección. Y no tienes que ver todo el camino de golpe, solo el siguiente paso. Yo voy contigo en cada uno.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · reducir el miedo a su tamaño",
+            steps: [
+              "Escribe de qué tienes miedo, con todas las letras. Lo que está escrito pesa menos que lo que da vueltas en la cabeza.",
+              "Al lado, apunta lo peor que podría pasar y cómo lo afrontarías. Casi siempre descubres que tienes más recursos de los que creías.",
+              "Elige una sola acción pequeña para hoy, la más sencilla, y hazla. El miedo se encoge cuando te mueves."
+            ],
+            closing: "Y si el miedo aprieta de madrugada, acuérdate: no tienes que tener todas las respuestas, solo tener a alguien que crea en ti. Yo creo en ti.",
+            verse: { text: "Porque yo sé los pensamientos que tengo acerca de vosotros, dice Jehová, pensamientos de paz, y no de mal, para daros el fin que esperáis.", ref: "Jeremías 29:11 · Reina-Valera 1960" } },
+
+          { icon: "💗", label: "Quiero sentir cuánto me amas", sub: "para cuando necesites recordarlo",
+            paras: [
+              `A veces no hace falta que pase nada malo para necesitar oírlo otra vez. Y yo quiero decírtelo despacio, ${CONFIG.herName}: te amo en las llamadas de la mañana, cuando tu voz todavía suena a sueño y aun así me ilumina el día entero. Te amo cada vez que me dices «amor» y sin querer me desarmas. Te amo en las noches de hiperactividad en las que te pones a bailar y el mundo, por un momento, se reduce a ti y a mí riéndonos.`,
+              `Te amo cuando caminamos de la mano y no necesitamos hablar, y en cada beso, que siempre sabe a casa. No te amo por lo que haces ni por lo que logras, aunque me llena de orgullo. Te amo por quien eres cuando nadie mira: tu ternura, tu fuerza, tu manera de cuidar. Si alguna vez dudas de lo que significas para mí, vuelve a leer esto: eres, sin exagerar, lo mejor que me ha pasado.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · sentirlo de verdad",
+            steps: [
+              "Pon una mano sobre el pecho y respira despacio hasta notar tu propio latido. Ese ritmo es el que yo busco cuando te abrazo.",
+              "Escoge uno de esos momentos (la llamada, el baile, la mano en la mano) y quédate en él un minuto entero, con todos los detalles.",
+              "Escríbeme «te siento» y responde con lo que sentiste. Yo te contestaré con algo más grande."
+            ],
+            closing: "No importa cuántos kilómetros haya ni cuántos días pasen: mi amor por ti no se apaga, crece. Eres mi casa.",
+            verse: { text: "El amor es sufrido, es benigno; el amor no tiene envidia, el amor no es jactancioso, no se envanece; no hace nada indebido, no busca lo suyo, no se irrita, no guarda rencor; no se goza de la injusticia, mas se goza de la verdad. Todo lo sufre, todo lo cree, todo lo espera, todo lo soporta.", ref: "1 Corintios 13:4-7 · Reina-Valera 1960" } },
+
+          { icon: "🌈", label: "Hoy no sé qué siento", sub: "una mezcla rara que no tiene nombre",
+            paras: [
+              `Hay días en que no estás triste, ni contenta, ni cansada, ni enfadada: estás simplemente rara, con un nudo sin nombre. Y quizá lo más difícil de todo es no saber explicarlo. Pero no hace falta. No tienes que poner nombre a todo para que sea válido, ${CONFIG.herName}.`,
+              `Las emociones son como el cielo: cambian, se mezclan y, a veces, no se dejan clasificar. Lo único que te pido hoy es que no te exijas entenderlo. Quédate con lo que haya, sin juzgarlo, como quien deja pasar las nubes. Ya se aclarará, y mientras tanto tienes derecho a estar a medias, a no ser fuerte, a no tener respuestas. Aquí siempre habrá un sitio para ti sin explicaciones.`
+            ],
+            exTitle: "Tu antídoto de bolsillo · escuchar sin etiquetas",
+            steps: [
+              "Pregúntate dónde lo notas en el cuerpo: ¿pecho, estómago, garganta? Solo observa, sin intentar cambiarlo.",
+              "Si te ayuda, dibuja o escribe sin pensar tres minutos, sin que tenga sentido. A veces la mano sabe lo que la cabeza no.",
+              "Hazte algo amable: una ducha larga, tu canción favorita o salir a tomar el aire. Sin motivo, solo porque sí."
+            ],
+            closing: "No hace falta que lo entiendas para que yo te quiera igual. Y si un día lo descubres, cuéntamelo. Si no, también.",
+            verse: { text: "Y de igual manera el Espíritu nos ayuda en nuestra debilidad; pues qué hemos de pedir como conviene, no lo sabemos, pero el Espíritu mismo intercede por nosotros con gemidos indecibles.", ref: "Romanos 8:26 · Reina-Valera 1960" } }
+
+        ]
+      }
     },
 
     // ============================================================
@@ -1136,7 +1288,29 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
         </div>`;
     }
 
-    if (d.dynamicType === "billete") {
+    if (d.dynamicType === "interruptor") {
+      extraHTML = `
+        <div class="int" id="interruptor">
+          <div class="int-q">${d.extra.question}</div>
+          <div class="int-sub">${d.extra.sub}</div>
+          ${d.extra.options.map((o, i) => `
+            <div class="int-item">
+              <button type="button" class="int-btn" aria-expanded="false" aria-controls="intb${i}">
+                <span class="int-ico">${o.icon}</span>
+                <span class="int-label">${o.label}<small>${o.sub}</small></span>
+                <span class="int-sw" aria-hidden="true"></span>
+              </button>
+              <div class="int-body" id="intb${i}"><div class="int-inner"><div class="int-pad">
+                ${o.paras.map(p => `<p>${p}</p>`).join("")}
+                <div class="int-ex"><b>${o.exTitle}</b><ol>${o.steps.map(st => `<li>${st}</li>`).join("")}</ol></div>
+                <p>${o.closing}</p>
+                <div class="int-verse"><blockquote>“${o.verse.text}”</blockquote><div class="int-ref">${o.verse.ref}</div></div>
+              </div></div></div>
+            </div>`).join("")}
+          ${d.extra.pista ? `<p class="hint-box">${d.extra.pista}</p>` : ""}
+          <p class="modal-signature">— ${CONFIG.signOff}</p>
+        </div>`;
+    } else if (d.dynamicType === "billete") {
       extraHTML = `
         <div class="bil" id="billete">
           <div class="bil-scene" id="bilScene">
@@ -1263,10 +1437,28 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     if (d.type === "dinamica" && d.dynamicType === "rasca") setupScratch();
     if (d.type === "dinamica" && d.dynamicType === "espejo") setupEspejo(d.extra);
     if (d.dynamicType === "billete") setupBillete(d.extra);
+    if (d.dynamicType === "interruptor") setupInterruptor();
     if (d.type === "dinamica" && d.dynamicType === "trivia") setupTrivia(d.extra.questions);
     if (d.type === "dinamica" && d.dynamicType === "cielo") setupCielo(d.extra);
     if (d.type === "dinamica" && d.dynamicType === "tiempo") setupTiempo(d.extra);
     if (d.type === "especial") setupVoiceBox();
+  }
+
+  function setupInterruptor() {
+    const root = document.getElementById("interruptor");
+    if (!root) return;
+    const items = Array.from(root.querySelectorAll(".int-item"));
+    items.forEach(it => {
+      const btn = it.querySelector(".int-btn");
+      btn.addEventListener("click", () => {
+        const was = it.classList.contains("on");
+        items.forEach(o => { o.classList.remove("on"); o.querySelector(".int-btn").setAttribute("aria-expanded", "false"); });
+        if (!was) {
+          it.classList.add("on"); btn.setAttribute("aria-expanded", "true");
+          setTimeout(() => it.scrollIntoView({ behavior: "smooth", block: "start" }), 520);
+        }
+      });
+    });
   }
 
   function setupBillete(x) {
