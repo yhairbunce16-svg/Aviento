@@ -467,6 +467,16 @@
   .int-verse blockquote{ font-family:'Cormorant Garamond', serif; font-style: italic; font-size: clamp(19px, 2.3vw, 22px); line-height: 1.55; color: var(--burdeos); }
   .int-ref{ margin-top: .7rem; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
 
+  /* ---- Día 10: parte médico invertido (reutiliza .int) ---- */
+  .parte-head{ border: 2px dashed var(--hairline); border-radius: 12px; padding: .9rem 1.1rem; margin: 1.2rem 0 1.5rem; background: #fffaf0; font-size: clamp(15px, 1.7vw, 17px); line-height: 1.7; }
+  .parte-head b{ font-family:'Cormorant Garamond', serif; letter-spacing:.14em; text-transform:uppercase; font-size: 13px; color: var(--burdeos); margin-right:.4rem; }
+  .parte-head div + div{ border-top: 1px dotted var(--hairline); margin-top:.3rem; padding-top:.3rem; }
+  .int-tag{ display:block; font-size: 12px; letter-spacing:.2em; text-transform: uppercase; color: var(--burdeos); font-weight:700; margin: 0 0 .5rem; }
+  .int-pos{ font-style: italic; font-size: 15px; color: var(--ink-soft); border-top: 1px dashed var(--hairline); padding-top: .8rem; margin-top: 1rem; line-height:1.6; }
+  .int-pos b{ font-style: normal; letter-spacing:.14em; text-transform:uppercase; font-size:12px; color: var(--burdeos); margin-right:.3rem; }
+  .int-stampwrap{ text-align:center; margin: 1.6rem 0 1rem; }
+  .int-stamp{ display:inline-block; border: 3px double var(--burdeos); color: var(--burdeos); border-radius: 6px; padding: .5rem 1rem; transform: rotate(-5deg); letter-spacing:.16em; text-transform: uppercase; font-weight:700; font-size: 13px; line-height:1.5; opacity:.88; }
+
   .pocket-tag{
     display:inline-block; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px;
     color: var(--burdeos); border: 1px solid var(--burdeos); border-radius: 20px; padding: 0.2rem 0.9rem; margin-bottom: 1rem;
@@ -925,18 +935,116 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     },
 
     // ============================================================
-    // DÍA 10 — Validar tu vocación (trivia) ✏️ EDITA PREGUNTAS
+    // DÍA 10 — Parte médico invertido (humor clínico) ✏️ EDITA
+    //   Siete "síntomas" desplegables; cada uno abre su "diagnóstico" real.
     // ============================================================
-    { day: 10, type: "dinamica", dynamicType: "trivia", pillar: "vocacion",
-      eyebrow: "Validar tu vocación",
-      title: "Trivia de pareja",
-      bodyHTML: `<p>Tres preguntas nuestras. ✏️ Edita las preguntas, opciones y la respuesta correcta justo debajo, en este mismo archivo.</p>`,
+    { day: 10, type: "dinamica", dynamicType: "parte", pillar: "vocacion",
+      eyebrow: "Humor clínico",
+      title: "Parte médico invertido",
+      bodyHTML: `
+        <p>Hoy cambiamos los papeles: la futura doctora pasa a ser la paciente, y el médico de guardia soy yo. He tomado notas durante meses, así que nada de lo que sigue es improvisado.</p>
+        <p>Tienes siete síntomas en el historial. Pulsa los que más te suenen y se abre su diagnóstico.</p>
+      `,
       extra: {
-        questions: [
-          { q: "[[¿En qué lugar nos dimos cuenta de que esto iba en serio?]]", options: ["[[Opción A]]", "[[Opción B]]", "[[Opción C]]"], correct: 0 },
-          { q: "[[¿Cuál es la comida que siempre pides cuando sales de prácticas agotada?]]", options: ["[[Opción A]]", "[[Opción B]]", "[[Opción C]]"], correct: 0 },
-          { q: "[[¿Qué es lo primero que hago yo cuando te veo triste?]]", options: ["[[Opción A]]", "[[Opción B]]", "[[Opción C]]"], correct: 0 }
-        ]
+        head: [
+          ["Paciente", `${CONFIG.herName}`],
+          ["Médico de guardia", "Tu persona favorita (colegiado nº 1 en quererte)"],
+          ["Motivo de consulta", "Exceso de cosas increíbles y falta de mimos"]
+        ],
+        options: [
+          { icon: "☀️", label: "Exceso agudo de luz propia", sub: "Hiperluminosidad crónica · síndrome del rayito de sol",
+            paras: [
+              `Tras una exploración minuciosa, confirmo el cuadro: la paciente emite luz de forma incontrolada. Síntomas: una risa fuerte, sincera e imposible de ignorar, de las que paran el mundo un segundo; una capacidad preocupante para iluminar días fríos sin avisar; y un efecto secundario muy extendido, que es contagiar buen humor a todo el que tiene cerca.`,
+              `Origen del cuadro: un micro que yo creía conectado y una grabación sin audio. Ese día escuché tu risa por primera vez y supe que el diagnóstico sería crónico. Tu risa no es solo un sonido, ${CONFIG.herName}: es un lugar al que quiero volver siempre. Pronóstico: irreversible, y nada deseable de curar.`
+            ],
+            exTitle: "Tratamiento · no bajes el brillo",
+            steps: [
+              "No te apagues por educación: si algo te da risa, ríete fuerte, sin pedir permiso ni taparte la boca.",
+              "Cuéntale hoy a alguien uno de nuestros chistes internos. Peter y sus pizzas inventadas sirven: está demostrado que curan casi cualquier cosa.",
+              "Si el día pesa, escucha un audio de los nuestros, de esos de «dos minutos» que acaban durando un buen rato."
+            ],
+            pos: "Una carcajada cada 8 horas, con o sin motivo. No requiere receta." },
+
+          { icon: "🦋", label: "Alergia severa a reconocerse lo increíble que es", sub: "Rinitis de dudas · reacción exagerada a los elogios propios",
+            paras: [
+              `Cuadro muy frecuente entre las personas más buenas. La paciente reacciona con estornudos de «no es para tanto» cada vez que alguien le dice algo bonito, y desarrolla picores de comparación al verse al lado de otras. Lo curioso es que la alergia solo afecta a lo suyo: para lo increíble de los demás tiene una vista perfecta.`,
+              `Una vez dijiste, con los ojos llenos de lágrimas: «es que si me conocieran verían que soy buena». Tienes razón, y a mí no me hace falta verlo dos veces: te acuerdas de las tareas de tus compañeros, llevas hojas de repuesto «por si acaso», cuidas de tus amigas incluso cuando tú cargas con lo tuyo. Eres como la mariposa que no ve lo hermosas que son sus alas mientras todos las admiran. Yo solo intento ser el espejo.`
+            ],
+            exTitle: "Tratamiento · antihistamínico de espejo",
+            steps: [
+              "Mírate un minuto en el espejo y di en voz alta una cosa buena de ti, sin añadir ningún «pero».",
+              "Cuando alguien te felicite, contesta solo «gracias». Sin quitarle peso y sin cambiar de tema.",
+              "Lleva siempre una hoja de repuesto de autoestima: apunta una cosa que hiciste bien hoy, para tenerla a mano cuando la duda empiece a estornudar."
+            ],
+            pos: "Una dosis de verdad cada vez que aparezcan los síntomas. Si persisten, volver a esta consulta." },
+
+          { icon: "🍮", label: "Déficit urgente de un capricho dulce", sub: "Hipoglucemia de mimos · carencia de cuidarse a una misma",
+            paras: [
+              `La paciente cuida de todos y se olvida de sí misma. Es una enfermedad silenciosa: te acuerdas de que los demás desayunen, descansen y no se agoten, pero tus propios mimos se quedan siempre al final de la lista. Los análisis lo confirman: nivel de dulce peligrosamente bajo y antojos acumulados desde hace meses sin que nadie les haga caso.`,
+              `La «revisión» la inventaste tú: acuérdate de desayunar, duerme ocho horas. Hoy el médico la aplica a la inversa y te la receta a ti. Y, ya que estamos en consulta, sigo esperando la verdad sobre ese flan «hecho por ti». Sea tuyo o no, estoy seguro de que mereces uno de verdad, y sin culpa.`
+            ],
+            exTitle: "Tratamiento · receta de urgencia",
+            steps: [
+              "Elige hoy un capricho dulce (helado, chocolate, lo que te haga cerrar los ojos del gusto) y cómetelo sin pantalla, sin prisa y sin culpa.",
+              "Desayuna bien y duerme tus ocho horas. Sí, la revisión también aplica a la doctora.",
+              "Si mañana el cuerpo te pide otro, repite: el médico lo autoriza."
+            ],
+            pos: "Un capricho dulce al día. Contraindicaciones: ninguna." },
+
+          { icon: "🌡️", label: "Fiebre repentina cuando me ve", sub: "Taquicardia y sofoco · hipertermia por proximidad",
+            paras: [
+              `Síntomas observados en consulta: el pulso se dispara, las mejillas cambian de color y la capacidad de mantener una frase seria desaparece en cuanto el médico se acerca a menos de un metro. La paciente lo niega con la cara roja, lo cual, clínicamente, es una confirmación.`,
+              `He revisado el historial completo y la causa es clara: no hay virus, ni infección, ni nada que se pueda tratar con paracetamol. Se trata de un caso agudo de química, y debo advertirte de que es contagioso, porque al médico le pasa exactamente lo mismo cada vez que te ve, ${CONFIG.herName}. Soy un profesional, pero contigo se me olvida hasta la bata.`
+            ],
+            exTitle: "Tratamiento · exposición controlada",
+            steps: [
+              "Mírame a los ojos durante diez segundos sin reírte. Si lo consigues, te regalo el título de «paciente más serena del hospital».",
+              "Abrazo largo, de veinte segundos como mínimo. Está científicamente demostrado que baja el estrés (y el médico lo comprobará personalmente).",
+              "Si la fiebre persiste tras el abrazo, aplicar beso de refuerzo en el lugar que el paciente elija."
+            ],
+            pos: "Un beso cada seis horas. Si los síntomas aumentan, el médico está autorizado a subir la dosis." },
+
+          { icon: "💋", label: "Mono severo de besos", sub: "Síndrome de abstinencia de labios · urgencia nivel 10",
+            paras: [
+              `Cuadro muy preocupante: cuanto más tiempo pasa sin besos, más aumentan la nostalgia, las ganas de rodearme el cuello con los brazos y una tendencia a mirarme los labios mientras finge que escucha lo que digo. Sí, me he dado cuenta. Soy médico, no ciego.`,
+              `No existe cura conocida salvo la terapia directa. Por eso receto un tratamiento largo, sin prisa y sin interrupciones: de esos besos que empiezan siendo uno y, cuando uno se da cuenta, ya perdió la cuenta. Aviso de efectos secundarios habituales: sonrisa tonta, olvidar la hora y pedir «uno más y ya».`
+            ],
+            exTitle: "Tratamiento · terapia presencial",
+            steps: [
+              "Besos de saludo, besos de despedida y besos «porque sí», sin límite diario.",
+              "Un beso lento, con los ojos cerrados y sin mirar el móvil. El médico exige concentración absoluta.",
+              "En caso de recaída, repetir hasta que se normalice el pulso (o hasta que se haga de día)."
+            ],
+            pos: "Dosis ilimitada, sin contraindicaciones. Se recomienda ser constante: la paciente no puede abandonar el tratamiento." },
+
+          { icon: "😏", label: "Pensamientos poco inocentes", sub: "Mirada traviesa de aparición nocturna · picardía aguda",
+            paras: [
+              `Detecto, con profesionalidad, una sonrisa traviesa que aparece cuando la paciente cree que no la miro. Va acompañada de mensajes con segundas intenciones, de una voz más baja de lo normal en las llamadas y de ciertos silencios que hablan mucho más de lo que dicen. El diagnóstico es inequívoco: picardía aguda, grado «peligroso».`,
+              `Como médico debo respetar la confidencialidad, así que no diré qué pensamientos exactamente, pero sí que esa mente tuya trabaja a horas poco recomendables. Y si me preguntas si me preocupa, solo diré que el médico lleva meses con síntomas parecidos y no tiene ninguna prisa en curarse.`
+            ],
+            exTitle: "Tratamiento · exploración reservada",
+            steps: [
+              "Sonríe frente al espejo con esa cara que pones cuando sabes perfectamente lo que haces. Ensaya, que la voy a evaluar.",
+              "Mándame un mensaje que diga solo «diagnóstico confirmado 😏». El médico entenderá todo.",
+              "Guarda lo que no se puede escribir en un mensaje para cuando nos veamos. Prometo escuchar con muchísima atención."
+            ],
+            pos: "Revisión completa en persona, con calma, luces bajas y móviles apagados. No apta para tener prisa." },
+
+          { icon: "🧸", label: "Necesito un abrazo largo", sub: "Carencia de contacto · síndrome del osito de peluche",
+            paras: [
+              `Algunos días no hacen falta palabras, ni consejos, ni planes. Hace falta que alguien te rodee con los brazos y no te suelte hasta que se te pase todo. Si hoy es uno de esos, el médico diagnostica déficit de abrazo largo, un cuadro que he visto muchas veces y que tiene una cura muy sencilla.`,
+              `Soy tu osito de peluche oficial, ${CONFIG.herName}, y no estoy de baja. Ningún kilómetro pesa más que las ganas que tengo de apretarte fuerte y decirte que lo estás haciendo bien. Mientras llega ese abrazo, aquí tienes uno de reserva.`
+            ],
+            exTitle: "Tratamiento · abrazo de emergencia",
+            steps: [
+              "Cierra los ojos, cruza los brazos sobre el pecho y apriétate fuerte durante veinte segundos. Imagina que son los míos.",
+              "Abraza una almohada o una manta bien grande y respira despacio. De momento, hace mis veces con bastante dignidad.",
+              "Escríbeme «abrazo» y te contesto con todo lo que haga falta."
+            ],
+            pos: "Veinte segundos mínimo por dosis. Si aparecen cosquillas, es un efecto secundario normal." }
+
+        ],
+        stamp: "Alta médica<br>con mucho cariño"
       }
     },
 
@@ -1245,6 +1353,8 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
           case "rasca": return "✨";
           case "espejo": return "🪞";
           case "trivia": return "❓";
+          case "parte": return "🩺";
+          case "interruptor": return "🔘";
           case "voz": return "📻";
           case "cielo": return "🌌";
           case "tiempo": return "💌";
@@ -1288,7 +1398,28 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
         </div>`;
     }
 
-    if (d.dynamicType === "interruptor") {
+    if (d.dynamicType === "parte") {
+      extraHTML = `
+        <div class="int parte" id="interruptor">
+          <div class="parte-head">${d.extra.head.map(h => `<div><b>${h[0]}:</b>${h[1]}</div>`).join("")}</div>
+          ${d.extra.options.map((o, i) => `
+            <div class="int-item">
+              <button type="button" class="int-btn" aria-expanded="false" aria-controls="intb${i}">
+                <span class="int-ico">${o.icon}</span>
+                <span class="int-label">${o.label}<small>${o.sub}</small></span>
+                <span class="int-sw" aria-hidden="true"></span>
+              </button>
+              <div class="int-body" id="intb${i}"><div class="int-inner"><div class="int-pad">
+                <span class="int-tag">Diagnóstico</span>
+                ${o.paras.map(p => `<p>${p}</p>`).join("")}
+                <div class="int-ex"><b>${o.exTitle}</b><ol>${o.steps.map(st => `<li>${st}</li>`).join("")}</ol></div>
+                <p class="int-pos"><b>Posología:</b> ${o.pos}</p>
+              </div></div></div>
+            </div>`).join("")}
+          <div class="int-stampwrap"><span class="int-stamp">${d.extra.stamp}</span></div>
+          <p class="modal-signature">— ${CONFIG.signOff}</p>
+        </div>`;
+    } else if (d.dynamicType === "interruptor") {
       extraHTML = `
         <div class="int" id="interruptor">
           <div class="int-q">${d.extra.question}</div>
@@ -1437,7 +1568,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     if (d.type === "dinamica" && d.dynamicType === "rasca") setupScratch();
     if (d.type === "dinamica" && d.dynamicType === "espejo") setupEspejo(d.extra);
     if (d.dynamicType === "billete") setupBillete(d.extra);
-    if (d.dynamicType === "interruptor") setupInterruptor();
+    if (d.dynamicType === "interruptor" || d.dynamicType === "parte") setupInterruptor();
     if (d.type === "dinamica" && d.dynamicType === "trivia") setupTrivia(d.extra.questions);
     if (d.type === "dinamica" && d.dynamicType === "cielo") setupCielo(d.extra);
     if (d.type === "dinamica" && d.dynamicType === "tiempo") setupTiempo(d.extra);
