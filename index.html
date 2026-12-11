@@ -477,6 +477,30 @@
   .int-stampwrap{ text-align:center; margin: 1.6rem 0 1rem; }
   .int-stamp{ display:inline-block; border: 3px double var(--burdeos); color: var(--burdeos); border-radius: 6px; padding: .5rem 1rem; transform: rotate(-5deg); letter-spacing:.16em; text-transform: uppercase; font-weight:700; font-size: 13px; line-height:1.5; opacity:.88; }
 
+  /* ---- Día 11: la canción + contraseña + carta ---- */
+  .can-instr{ font-family:'Cormorant Garamond', serif; font-style: italic; font-size: clamp(22px, 3vw, 28px); line-height:1.35; color: var(--burdeos); text-align:center; margin: .4rem 0 1.3rem; }
+  .can-video{ position:relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow:hidden; background:#1c1517; border: 1px solid var(--hairline); box-shadow: 0 14px 30px var(--shadow); }
+  .can-video iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .can-alt{ text-align:center; font-size: 12px; letter-spacing:.06em; margin-top:.55rem; color: var(--ink-soft); }
+  .can-alt a{ color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .can-ask{ text-align:center; margin: 1.6rem 0 .5rem; }
+  .can-label{ font-size: 12px; letter-spacing:.22em; text-transform: uppercase; color: var(--ink-soft); margin-bottom:.7rem; }
+  .can-in{ width:100%; max-width: 340px; font-family:'Cormorant Garamond', serif; font-weight:600; font-size: 24px; text-align:center; padding:.75rem 1rem; border:1px solid var(--hairline); border-radius: 12px; background:#fffaf0; color: var(--burdeos); transition: border-color .3s, box-shadow .3s; }
+  .can-in::placeholder{ color:#b7a98e; font-weight:400; font-style: italic; }
+  .can-in:focus{ outline:none; border-color: var(--oro); box-shadow: 0 0 0 3px rgba(201,162,39,.25); }
+  .can-msg{ min-height: 1.3em; margin: .5rem 0 .2rem; font-style: italic; color: var(--burdeos); font-size: 15px; }
+  .can-ask.shake{ animation: espShake .5s; }
+  .can-letter{ margin-top: 1.2rem; }
+  .can-paper{ position:relative; background:#fffaf0; border:1px solid var(--hairline); border-radius: 14px; padding: 2rem 1.4rem 1.4rem; box-shadow: 0 16px 34px var(--shadow); }
+  .can-paper::before{ content:"♥"; position:absolute; top:-15px; left:50%; transform: translateX(-50%); width:30px; height:30px; line-height:30px; text-align:center; border-radius:50%; background: var(--burdeos); color: var(--paper); font-size:14px; box-shadow: 0 4px 10px var(--shadow); }
+  .can-hi{ font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 1.5rem; color: var(--burdeos); margin-bottom: 1rem; }
+  .can-p{ opacity:0; transform: translateY(10px); transition: opacity 1s ease, transform 1s ease; margin-bottom: 1.05rem; line-height: 1.85; font-size: clamp(16px, 1.8vw, 18px); }
+  .can-p.on{ opacity:1; transform:none; }
+  .can-p.big{ font-family:'Cormorant Garamond', serif; font-style: italic; font-size: clamp(22px, 3vw, 27px); line-height:1.45; color: var(--burdeos); text-align:center; margin-top: 1.4rem; }
+  .can-heart{ position:fixed; z-index:300; pointer-events:none; color:#b94a5c; animation: canFloat var(--d, 3.4s) ease-out forwards; }
+  @keyframes canFloat{ 0%{ transform: translateY(0) scale(.6); opacity:0 } 12%{ opacity:1 } 100%{ transform: translateY(-70vh) translateX(var(--dx, 0)) scale(1.2); opacity:0 } }
+  @media (prefers-reduced-motion: reduce){ .can-heart{ display:none } .can-p{ transition:none } }
+
   .pocket-tag{
     display:inline-block; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px;
     color: var(--burdeos); border: 1px solid var(--burdeos); border-radius: 20px; padding: 0.2rem 0.9rem; margin-bottom: 1rem;
@@ -1049,16 +1073,29 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     },
 
     // ============================================================
-    // DÍA 11 — La huella que dejas (canción) ✏️ EDITA MINUTO Y TÍTULO
+    // DÍA 11 — La huella que dejas (canción + contraseña + carta) ✏️ EDITA LA CARTA
+    //   El vídeo se reproduce dentro de la página. La contraseña (answer) no distingue mayúsculas ni tildes.
     // ============================================================
     { day: 11, type: "dinamica", dynamicType: "cancion", pillar: "huella",
       eyebrow: "La huella que dejas",
       title: "La canción de hoy",
-      bodyHTML: `
-        <p>Escúchala desde el minuto <strong>[[MINUTO EXACTO]]</strong>.</p>
-        <p><strong>[[TÍTULO DE LA CANCIÓN — ARTISTA]]</strong></p>
-        <p class="hint-box">✏️ Cuéntale aquí, con tus palabras, por qué esa parte te recuerda a la huella que deja en los demás.</p>
-      `
+      bodyHTML: `<p class="can-instr">Adivina qué parte de la canción me hace pensar en ti.</p>`,
+      extra: {
+        videoId: "dknpx5jKSaY",
+        answer: "sonrisa",
+        label: "Tu contraseña",
+        placeholder: "escribe aquí tu respuesta",
+        wrong: "Esa no es la contraseña. Escúchala otra vez 🎧",
+        letter: [
+          `Esta fue la primera canción que aprendí a tocar en el piano. Hubo una época en la que era adicto a escuchar a Bruno Mars y me aprendí todas sus canciones, una por una, hasta que los dedos se las sabían solos. Pero cuando escuché esta, recuerdo perfectamente que pensé: <em>«es exactamente como quiero que sea mi novia»</em>. Y me senté al piano y la saqué.`,
+          `Cada vez que la tocaba intentaba visualizarte, saber cómo ibas a ser, y no podía. Era una tarea imposible. Tenía la canción en las manos y a ti todavía sin rostro. Pero había una sola cosa que sí sabía de ti, ${CONFIG.herName}: tu risa.`,
+          `Desde niño AMO las risas fuertes, esas que no se contienen, que se contagian y que le regalan alegría hasta al día más difícil. Por eso, cuando te conocí y escuché esa risa tan tuya, tan única, tan preciosa, lo supe. Nadie tuvo que explicármelo: mi corazón reconoció al instante lo que mis manos llevaban años intentando imaginar.`,
+          `Y con el tiempo me he dado cuenta de que esa canción te describe. Creo que Bruno no quiso solo describir a una chica hermosa; creo que lo que escribió fue su intento de mostrar a <strong>LA CHICA</strong>: la que entra en tu vida y no quieres que se vaya nunca, la que brilla tanto que hace que las estrellas parezcan sin brillo, la que es tanto que hasta una persona que no sabe escribir cartas, como yo, termina escribiéndolas.`,
+          `Por eso la contraseña de hoy era tu sonrisa. Porque todo empieza ahí: de tu sonrisa nace esa risa que me desarma, y de esa risa nace mi día entero. Cada vez que sonríes, el mundo se detiene un segundito y yo me quedo mirándote, otra vez, como el primer día.`,
+          `Eres la chica con la que quiero pasar toda mi vida, y no hay un solo momento en el que no me imagine esa vida a tu lado: tus mañanas, tus risas, tus días buenos y los que cuestan, y todas las canciones que nos quedan por tocar juntos.`
+        ],
+        closing: "Te amo, mi princesita hermosa.<br>Gracias por ser, simplemente, tú."
+      }
     },
 
     // ============================================================
@@ -1398,7 +1435,20 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
         </div>`;
     }
 
-    if (d.dynamicType === "parte") {
+    if (d.dynamicType === "cancion" && d.extra) {
+      extraHTML = `
+        <div class="can" id="cancion">
+          <div class="can-video"><iframe src="https://www.youtube-nocookie.com/embed/${d.extra.videoId}?rel=0&modestbranding=1&playsinline=1" title="La canción de hoy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
+          <div class="can-alt">¿No se reproduce? <a href="https://www.youtube.com/watch?v=${d.extra.videoId}" target="_blank" rel="noopener">Ábrela en YouTube</a></div>
+          <div class="can-ask" id="canAsk">
+            <div class="can-label">${d.extra.label}</div>
+            <input class="can-in" id="canIn" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${d.extra.placeholder}" aria-label="${d.extra.label}">
+            <div class="can-msg" id="canMsg" aria-live="polite"></div>
+            <button class="esp-btn alt" id="canGo" type="button">Desbloquear</button>
+          </div>
+          <div class="can-letter" id="canLetter"></div>
+        </div>`;
+    } else if (d.dynamicType === "parte") {
       extraHTML = `
         <div class="int parte" id="interruptor">
           <div class="parte-head">${d.extra.head.map(h => `<div><b>${h[0]}:</b>${h[1]}</div>`).join("")}</div>
@@ -1569,6 +1619,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     if (d.type === "dinamica" && d.dynamicType === "espejo") setupEspejo(d.extra);
     if (d.dynamicType === "billete") setupBillete(d.extra);
     if (d.dynamicType === "interruptor" || d.dynamicType === "parte") setupInterruptor();
+    if (d.dynamicType === "cancion" && d.extra) setupCancion(d.extra);
     if (d.type === "dinamica" && d.dynamicType === "trivia") setupTrivia(d.extra.questions);
     if (d.type === "dinamica" && d.dynamicType === "cielo") setupCielo(d.extra);
     if (d.type === "dinamica" && d.dynamicType === "tiempo") setupTiempo(d.extra);
@@ -1590,6 +1641,53 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
         }
       });
     });
+  }
+
+  function setupCancion(x) {
+    const root = document.getElementById("cancion");
+    if (!root) return;
+    const ask = root.querySelector("#canAsk"), inp = root.querySelector("#canIn"), msg = root.querySelector("#canMsg"), letter = root.querySelector("#canLetter");
+    const REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const KEY = "adviento_d11_ok";
+    const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ ]/g, "").trim();
+
+    function hearts() {
+      if (REDUCE) return;
+      for (let i = 0; i < 22; i++) {
+        const h = document.createElement("span");
+        h.className = "can-heart"; h.textContent = i % 3 ? "♥" : "❤";
+        h.style.left = (8 + Math.random() * 84) + "vw"; h.style.top = (72 + Math.random() * 22) + "vh";
+        h.style.fontSize = (14 + Math.random() * 22) + "px";
+        h.style.setProperty("--dx", ((Math.random() - 0.5) * 120) + "px"); h.style.setProperty("--d", (2.6 + Math.random() * 2) + "s");
+        h.style.animationDelay = (Math.random() * 0.9) + "s";
+        document.body.appendChild(h); setTimeout(() => h.remove(), 5200);
+      }
+    }
+    function unlock(instant) {
+      ask.style.display = "none";
+      letter.innerHTML = `<div class="can-paper">
+        <div class="can-hi">${CONFIG.herName},</div>
+        ${x.letter.map(p => `<p class="can-p">${p}</p>`).join("")}
+        <p class="can-p big">${x.closing}</p>
+      </div>`;
+      if (!instant) hearts();
+      const ps = Array.from(letter.querySelectorAll(".can-p"));
+      ps.forEach((p, k) => setTimeout(() => p.classList.add("on"), instant || REDUCE ? 0 : 700 + k * 1300));
+      if (!instant) setTimeout(() => letter.scrollIntoView({ behavior: "smooth", block: "start" }), 500);
+      try { if (!isAdmin()) localStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+    function check() {
+      const v = norm(inp.value);
+      if (!v) return;
+      if (v.includes(norm(x.answer))) { inp.blur(); msg.textContent = ""; unlock(false); return; }
+      ask.classList.remove("shake"); void ask.offsetWidth; ask.classList.add("shake");
+      msg.textContent = x.wrong; inp.select();
+    }
+    root.querySelector("#canGo").addEventListener("click", check);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+    let saved = false;
+    try { saved = !isAdmin() && localStorage.getItem(KEY) === "1"; } catch (e) {}
+    if (saved) unlock(true);
   }
 
   function setupBillete(x) {
