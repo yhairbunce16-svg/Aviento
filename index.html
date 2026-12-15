@@ -527,6 +527,119 @@
   .sop-final p{ line-height: 1.85; font-size: clamp(16px, 1.8vw, 18px); }
   @media (prefers-reduced-motion: reduce){ .sop-c{ transition: none } .sop-card{ animation: none } }
 
+  /* ===== DÍA 15 · HOSPITAL + CÁPSULA DEL TIEMPO ===== */
+  .hos{ --hos-teal:#2f6f73; --hos-teal-soft:#dcebe8; --hos-night:#0d1f26; margin-top:1.6rem; }
+  .hos-steps{ display:flex; justify-content:center; gap:.5rem; margin:0 0 1.1rem; flex-wrap:wrap; }
+  .hos-step{ font-family:'Cormorant Garamond',serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+    padding:.3rem .65rem; border:1px solid var(--hairline); border-radius:999px; color:var(--ink-soft); background:transparent; transition:all .3s; }
+  .hos-step.on{ background:var(--hos-teal); color:#fff; border-color:var(--hos-teal); }
+  .hos-step.done{ background:var(--hos-teal-soft); color:var(--hos-teal); border-color:var(--hos-teal-soft); }
+  .hos-card{ border:1px solid var(--hairline); border-radius:14px; background:#fffaf0; padding:1.4rem 1.2rem; box-shadow:0 10px 26px rgba(74,59,50,.08);
+    animation:hosIn .6s cubic-bezier(.19,1,.22,1) both; }
+  @keyframes hosIn{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
+  .hos-sign{ display:flex; align-items:center; gap:.7rem; margin:-.2rem 0 .9rem; padding-bottom:.8rem; border-bottom:2px solid var(--hos-teal); }
+  .hos-sign .cross{ width:34px; height:34px; border-radius:8px; background:var(--hos-teal); color:#fff; display:grid; place-items:center; font-weight:700; font-size:22px; flex:none; }
+  .hos-sign b{ display:block; font-family:'Cormorant Garamond',serif; font-size:19px; letter-spacing:.05em; color:var(--hos-teal); line-height:1.1; }
+  .hos-sign small{ font-size:12.5px; color:var(--ink-soft); letter-spacing:.04em; }
+  .hos-h{ font-family:'Cormorant Garamond',serif; font-size:1.35rem; color:var(--burdeos); margin:.2rem 0 .3rem; }
+  .hos-p{ font-size:15.5px; line-height:1.65; color:var(--ink); margin:.5rem 0; }
+  .hos-p.soft{ color:var(--ink-soft); font-style:italic; }
+  .hos-actions{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1.1rem; }
+  .hos-btn{ font-family:'Cormorant Garamond',serif; font-size:17px; letter-spacing:.05em; padding:.7rem 1.3rem; border:none; border-radius:999px;
+    background:var(--burdeos); color:var(--paper); cursor:pointer; box-shadow:0 6px 14px rgba(124,45,58,.25); transition:transform .2s, opacity .2s; }
+  .hos-btn:hover{ transform:translateY(-2px); }
+  .hos-btn[disabled]{ opacity:.4; cursor:default; transform:none; box-shadow:none; }
+  .hos-btn.alt{ background:transparent; color:var(--burdeos); border:1px solid var(--burdeos); box-shadow:none; }
+  .hos-btn.teal{ background:var(--hos-teal); box-shadow:0 6px 14px rgba(47,111,115,.28); }
+
+  /* ficha */
+  .hos-field{ margin:.95rem 0; }
+  .hos-field label.t{ display:block; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--hos-teal); margin-bottom:.35rem; font-weight:600; }
+  .hos-field .help{ display:block; font-size:13px; color:var(--ink-soft); font-style:italic; margin-top:.25rem; }
+  .hos-in, .hos-sel, .hos-ta{ width:100%; font:inherit; font-size:16px; color:var(--ink); padding:.6rem .75rem; border:1px solid var(--hairline); border-radius:8px; background:#fff; box-sizing:border-box; }
+  .hos-ta{ min-height:110px; resize:vertical; line-height:1.55; }
+  .hos-in:focus, .hos-sel:focus, .hos-ta:focus{ outline:2px solid var(--hos-teal); outline-offset:1px; }
+  .hos-chips{ display:flex; flex-wrap:wrap; gap:.4rem; }
+  .hos-chip{ position:relative; }
+  .hos-chip input{ position:absolute; opacity:0; inset:0; cursor:pointer; }
+  .hos-chip span{ display:block; padding:.4rem .75rem; border:1px solid var(--hairline); border-radius:999px; font-size:14px; background:#fff; color:var(--ink); transition:all .2s; }
+  .hos-chip input:checked + span{ background:var(--hos-teal); color:#fff; border-color:var(--hos-teal); }
+  .hos-chip input:focus-visible + span{ outline:2px solid var(--burdeos); outline-offset:2px; }
+  .hos-range{ width:100%; accent-color:var(--burdeos); }
+  .hos-rangeval{ font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:var(--burdeos); }
+  .hos-emerg{ display:flex; gap:.7rem; align-items:center; padding:.7rem .85rem; border:1px dashed var(--burdeos); border-radius:10px; background:rgba(124,45,58,.05); font-size:14.5px; }
+  .hos-badge{ display:inline-block; font-family:'Cormorant Garamond',serif; font-size:13px; letter-spacing:.14em; text-transform:uppercase; padding:.25rem .7rem; border:1.5px solid var(--hos-teal); color:var(--hos-teal); border-radius:6px; transform:rotate(-3deg); }
+
+  /* monitor ECG */
+  .hos-mon{ background:var(--hos-night); border-radius:12px; padding:.6rem; margin:.8rem 0; position:relative; box-shadow:inset 0 0 30px rgba(0,0,0,.5); }
+  .hos-mon canvas{ width:100%; height:130px; display:block; border-radius:8px; }
+  .hos-bpm{ position:absolute; top:.7rem; right:1rem; font-family:'Cormorant Garamond',serif; color:#7dffb2; font-size:2rem; line-height:1; text-shadow:0 0 12px rgba(125,255,178,.6); }
+  .hos-bpm small{ display:block; font-size:11px; letter-spacing:.2em; opacity:.8; }
+  .hos-pulse{ width:100%; display:flex; align-items:center; justify-content:center; gap:.7rem; padding:1rem; border-radius:14px; border:2px dashed var(--hos-teal);
+    background:var(--hos-teal-soft); color:var(--hos-teal); font-family:'Cormorant Garamond',serif; font-size:19px; cursor:pointer; user-select:none; -webkit-user-select:none; touch-action:none; transition:all .2s; }
+  .hos-pulse.hold{ background:var(--hos-teal); color:#fff; border-style:solid; transform:scale(.99); }
+  .hos-pulse .fp{ font-size:26px; }
+  .hos-meter{ height:8px; border-radius:99px; background:var(--hairline); overflow:hidden; margin:.7rem 0 .2rem; }
+  .hos-meter i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--hos-teal),var(--burdeos)); transition:width .12s linear; }
+  .hos-result{ margin-top:.9rem; padding:.9rem 1rem; border-left:3px solid var(--burdeos); background:rgba(124,45,58,.05); border-radius:0 10px 10px 0; font-size:15.5px; line-height:1.6; animation:hosIn .6s both; }
+  .hos-result b{ color:var(--burdeos); }
+
+  /* radiología */
+  .hos-xr{ position:relative; background:#06141a; border-radius:12px; overflow:hidden; margin:.8rem 0; aspect-ratio: 200/230; max-height:340px; margin-left:auto; margin-right:auto; }
+  .hos-xr svg{ position:absolute; inset:0; width:100%; height:100%; }
+  .hos-xr .layer-x{ clip-path: inset(0 100% 0 0); }
+  .hos-xr .beam{ position:absolute; top:0; bottom:0; width:3px; left:0; background:#9ff3ff; box-shadow:0 0 18px 6px rgba(159,243,255,.65); }
+  .hos-xr .heart-x{ transform-origin:100px 118px; animation:hosBeat 1.1s ease-in-out infinite; }
+  @keyframes hosBeat{ 0%,100%{ transform:scale(1);} 18%{ transform:scale(1.07);} 30%{ transform:scale(.99);} 42%{ transform:scale(1.045);} }
+  .hos-finds{ display:grid; gap:.55rem; margin-top:.6rem; }
+  .hos-find{ opacity:.25; transform:translateY(6px); transition:all .5s; padding:.7rem .9rem; border:1px solid var(--hairline); border-radius:10px; background:#fff; font-size:15px; line-height:1.55; }
+  .hos-find.on{ opacity:1; transform:none; border-color:var(--hos-teal); }
+  .hos-find b{ color:var(--hos-teal); display:block; font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.15rem; }
+
+  /* laboratorio */
+  .hos-tubes{ display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:1rem 0 .4rem; }
+  .hos-tube{ background:none; border:none; cursor:pointer; padding:.2rem; text-align:center; font-family:inherit; color:var(--ink); }
+  .hos-tube .glass{ position:relative; width:34px; height:92px; margin:0 auto .3rem; border:2px solid #7e8c93; border-radius:6px 6px 17px 17px; overflow:hidden; background:rgba(255,255,255,.7); }
+  .hos-tube .glass::before{ content:""; position:absolute; top:-2px; left:-3px; right:-3px; height:12px; background:var(--hos-teal); }
+  .hos-tube .fill{ position:absolute; left:0; right:0; bottom:0; height:0; background:linear-gradient(#b3283f,#7c1c2c); transition:height 1.6s cubic-bezier(.3,.7,.2,1); }
+  .hos-tube.full .fill{ height:80%; }
+  .hos-tube .lbl{ font-size:12px; letter-spacing:.04em; line-height:1.25; display:block; color:var(--ink-soft); }
+  .hos-tube:not(.full) .glass{ animation:hosWob 1.8s ease-in-out infinite; }
+  @keyframes hosWob{ 0%,100%{ transform:rotate(-2deg);} 50%{ transform:rotate(2deg);} }
+  .hos-labs{ display:grid; gap:.5rem; margin-top:.5rem; }
+  .hos-lab{ padding:.7rem .9rem; border:1px solid var(--hairline); border-radius:10px; background:#fff; font-size:15px; line-height:1.55; animation:hosIn .5s both; }
+  .hos-lab b{ color:var(--burdeos); }
+  .hos-lab .v{ float:right; font-family:'Cormorant Garamond',serif; font-weight:700; color:var(--hos-teal); margin-left:.6rem; }
+
+  /* consentimiento */
+  .hos-consent{ display:grid; gap:.5rem; margin:.7rem 0; }
+  .hos-clause{ display:flex; gap:.7rem; align-items:flex-start; padding:.65rem .8rem; border:1px solid var(--hairline); border-radius:10px; background:#fff; cursor:pointer; font-size:15px; line-height:1.5; }
+  .hos-clause input{ margin-top:.25rem; accent-color:var(--burdeos); width:18px; height:18px; flex:none; }
+  .hos-sigwrap{ position:relative; border:1px dashed var(--ink-soft); border-radius:10px; background:#fff; margin:.5rem 0; }
+  .hos-sigwrap canvas{ width:100%; height:120px; display:block; touch-action:none; cursor:crosshair; }
+  .hos-sigwrap .ph{ position:absolute; inset:0; display:grid; place-items:center; color:var(--ink-soft); font-style:italic; pointer-events:none; font-size:14px; }
+  .hos-sigwrap.has .ph{ display:none; }
+  .hos-alta{ text-align:center; padding:1.2rem .6rem; }
+  .hos-stamp{ display:inline-block; border:3px double var(--burdeos); color:var(--burdeos); padding:.5rem 1.1rem; font-family:'Cormorant Garamond',serif; font-size:1.35rem; letter-spacing:.12em; text-transform:uppercase; transform:rotate(-5deg); animation:hosStamp .6s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes hosStamp{ from{ transform:scale(2.4) rotate(-14deg); opacity:0;} to{ transform:scale(1) rotate(-5deg); opacity:1;} }
+
+  /* cápsula */
+  .hos-cap{ background:linear-gradient(160deg,#fbf3df,#f1e3c3); border:1px solid #d9c595; border-radius:16px; padding:1.5rem 1.1rem; text-align:center; position:relative; box-shadow:0 12px 30px rgba(74,59,50,.14); }
+  .hos-seal{ width:84px; height:84px; margin:.2rem auto .8rem; border-radius:50%; background:radial-gradient(circle at 35% 30%,#b8404f,#7c2d3a 65%,#561e29); display:grid; place-items:center; color:#f6dfa7; font-size:34px; box-shadow:0 6px 14px rgba(86,30,41,.45), inset 0 0 0 4px rgba(246,223,167,.25); animation:hosBeat 2.2s ease-in-out infinite; }
+  .hos-seal.broken{ animation:none; opacity:.35; transform:scale(.8) rotate(12deg); transition:all .8s; }
+  .hos-cap h3{ font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--burdeos); margin:.2rem 0; }
+  .hos-cap .sub{ font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); }
+  .hos-count{ display:grid; grid-template-columns:repeat(4,1fr); gap:.45rem; margin:1.1rem 0 .6rem; }
+  .hos-count div{ background:#fffaf0; border:1px solid #d9c595; border-radius:10px; padding:.55rem .2rem; }
+  .hos-count b{ display:block; font-family:'Cormorant Garamond',serif; font-size:1.9rem; line-height:1; color:var(--burdeos); font-variant-numeric:tabular-nums; }
+  .hos-count span{ font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-soft); }
+  .hos-note{ text-align:left; margin-top:1.2rem; }
+  .hos-letter{ text-align:left; margin-top:1.1rem; background:#fffaf0; border:1px solid #d9c595; border-radius:12px; padding:1.3rem 1.1rem; animation:hosIn 1.1s both; }
+  .hos-letter p{ font-size:16.5px; line-height:1.75; margin:.8rem 0; }
+  .hos-prev{ margin-top:.8rem; font-size:13px; }
+  .hos-saved{ font-size:13.5px; color:var(--hos-teal); min-height:1.2em; margin:.35rem 0 0; }
+  @media (max-width:420px){ .hos-card{ padding:1.1rem .85rem; } .hos-tubes{ gap:.2rem; } .hos-count b{ font-size:1.55rem; } }
+
   .pocket-tag{
     display:inline-block; font-family:'Cormorant Garamond', serif; font-style: italic; font-size: 13px;
     color: var(--burdeos); border: 1px solid var(--burdeos); border-radius: 20px; padding: 0.2rem 0.9rem; margin-bottom: 1rem;
@@ -1194,16 +1307,133 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     },
 
     // ============================================================
-    // DÍA 15 — Soltar mochilas ajenas (carta de bolsillo)
+    // DÍA 15 — CAMBIO DE ÚLTIMA HORA · HOSPITAL + CÁPSULA DEL TIEMPO  ✏️ EDITA LOS TEXTOS
+    //   (hoy es su primer contrato; mañana empieza). La carta que estaba aquí
+    //   ("Ábreme cuando el ambiente en casa pese demasiado") puedes moverla a otro día.
     // ============================================================
-    { day: 15, type: "dinamica", dynamicType: "carta", pillar: "mochilas",
-      eyebrow: "Soltar mochilas ajenas",
-      title: "Ábreme cuando el ambiente en casa pese demasiado",
+    { day: 15, type: "dinamica", dynamicType: "hospital", pillar: "vocacion",
+      eyebrow: "Cambio de última hora · 15 de diciembre",
+      title: "Hoy el calendario se convierte en hospital",
       bodyHTML: `
-        <p class="pocket-tag">Carta de bolsillo</p>
-        <p>Si hoy la casa se siente tensa, respira hondo y recuerda: tú eres de paso por ese conflicto, no eres su dueña. No tienes que arreglarlo, mediarlo ni sentirlo como propio.</p>
-        <p>Cuando salgas de ahí, aquí sigo yo. Escríbeme, o simplemente ven. No hace falta explicar nada para que te abrace.</p>
-      `
+        <p>Hoy he tenido que entrar y cambiar el calendario.</p>
+        <p>Honestamente, creí que la semana que viene te llamarían, pero eres demasiado increíble para que alguien quiera esperar. Así que le hemos pegado un pequeño acelerón al tiempo, y hoy quiero felicitarte por tu primer contrato de trabajo.</p>
+        <p>Tu primer trabajo, ${CONFIG.herName}. Mañana empieza tu primer día. Seguro que estás emocionada, y yo estoy tan orgulloso que no me cabe en el pecho.</p>
+        <p>Y como hoy el calendario ya no es un calendario, ha pasado lo inevitable: se ha convertido en un hospital. Y tú, por supuesto, tienes que ingresar.</p>
+      `,
+      extra: {
+        hospitalName: "Hospital Universitario del Corazón",
+        introText: `Bienvenida. Este centro tiene una sola paciente, cuatro plantas y un único médico de guardia (que soy yo, y no tengo título, pero sí muchísimas ganas). Antes de pasar, hay que rellenar la ficha de ingreso. Es obligatoria, es romántica y no admite mentiras.`,
+
+        // 🕰️ CUÁNDO SE ABRE LA CÁPSULA (un año exacto desde su primer día de trabajo: 16/12/2026).
+        //    Formato ISO con zona horaria de Madrid (+01:00 en invierno). ✏️ Cámbialo si quieres otra fecha/hora.
+        unlockAt: "2027-12-16T08:00:00+01:00",
+        unlockLabel: "16 de diciembre de 2027, a las 8:00",
+
+        ficha: {
+          nameLabel: "Nombre de la paciente",
+          nameHelp: "El que uso cuando nadie nos escucha. Si lo dejas vacío, pondré el de siempre.",
+          ageLabel: "Edad del corazón",
+          ages: [
+            "8 años cuando ve un flan",
+            "17 años cuando le llega un audio de «dos minutos»",
+            "Más de 90 años de ternura acumulada",
+            "La edad exacta de las mariposas en la barriga"
+          ],
+          weightLabel: "Peso: abrazos diarios necesarios",
+          bloodLabel: "Grupo sanguíneo",
+          bloods: ["A+ · Amor positivo", "B+ · Besos positivos", "AB · Abrazos y besos", "0− · Cero prisas"],
+          allergyLabel: "Alergias conocidas",
+          allergyHelp: "Marca todas las que apliquen. El equipo médico tomará nota y las combatirá una a una.",
+          allergies: [
+            "A que me digan «no eres suficiente»",
+            "A no ver mis propias alas",
+            "A compararme",
+            "A las mañanas sin llamada",
+            "A decir «estoy bien» sin que sea verdad"
+          ],
+          reasonLabel: "Motivo de ingreso",
+          reasons: [
+            "Exceso de ilusión por mi primer trabajo",
+            "Mariposas (síntoma recurrente)",
+            "Necesito un abrazo largo",
+            "Todas las anteriores"
+          ],
+          emergLabel: "Contacto de emergencia",
+          emerg: `<span><b>Yhair</b> · disponible 24 h · llamadas matutinas incluidas · tiempo de respuesta: inmediato · método preferido: abrazo.</span>`
+        },
+
+        urgencias: {
+          intro: `Planta 0 · Urgencias. Primero, las constantes, {name}. Pon el dedo en el sensor y mantenlo ahí. Quieto. Sin pensar en nada importante (especialmente en mí).`,
+          hold: "Mantén pulsado para tomar el pulso",
+          holding: "Midiendo… no sueltes",
+          holdDone: "Pulso tomado ✓",
+          result: `<b>Diagnóstico de Urgencias:</b> taquicardia sinusal de origen sentimental. Y aquí viene lo grave: el monitor no se ha acelerado por el sensor, se ha acelerado porque pensabas en mí. Lo sé. Yo también tengo el mío así desde hace meses. <b>Tratamiento:</b> no se recomienda curarlo.`,
+          next: "Subir a Radiología →"
+        },
+
+        radio: {
+          intro: `Planta 1 · Radiología. Vamos a hacerte una placa, y esta vez no vale esconderse. Desliza el escáner de izquierda a derecha y deja que la máquina diga lo que yo llevo meses diciendo.`,
+          slider: "Escáner · desliza despacio",
+          finds: [
+            { t: "Hallazgo 1 · Corazón", d: `Tamaño desproporcionado. Ocupa todo el tórax y buena parte de mi agenda mental. Latido fuerte, sin soplos, con tendencia a cuidar de todo el mundo antes que de sí mismo.` },
+            { t: "Hallazgo 2 · Espalda", d: `Ninguna vértebra de «no soy suficiente». Eso sí: dos alas de mariposa plegadas que la paciente asegura no ver. El equipo médico, en cambio, las ve perfectamente.` },
+            { t: "Hallazgo 3 · Manos", d: `Huesos y tendones de una pediatra de las buenas, todavía en formación. Leve temblor por nervios previos al primer día, que remite por completo con un abrazo.` },
+            { t: "Hallazgo 4 · Cabeza", d: `Sobrecarga de ideas bonitas y un «sí puedo» en ampliación. Se recomienda no extirpar nada. Se recomienda, de hecho, creerle.` }
+          ],
+          next: "Bajar al Laboratorio →"
+        },
+
+        lab: {
+          intro: `Planta 2 · Laboratorio. Cuatro tubos, cuatro muestras. Toca cada uno para analizarlo (sin miedo: pincha menos que yo cuando me despido).`,
+          tubes: [
+            { name: "Risa", value: "100 %",
+              text: `Concentración altísima. Tan alta que no hizo falta que el micro mal conectado la grabase: me sé de memoria hasta la parte de la grabación que salió sin audio.` },
+            { name: "Dulce", value: "Alto",
+              text: `Azúcar elevado por exceso de flan y de ti. Se confirma que el que sabe a gloria es el «hecho por ti». Pronóstico: dulce. Tratamiento: repetir.` },
+            { name: "Audios", value: "x∞",
+              text: `Presencia abundante de audios «de dos minutos» que jamás duran dos minutos. Valor normal: ninguno. No pretendemos corregirlo; son lo mejor de mi día.` },
+            { name: "Bondad", value: "Error",
+              text: `El laboratorio pensó que era un fallo y repitió la prueba tres veces. Resultado: «si me conocieran, verían que soy buena». Querida, ya te conocen. Eres buena. Fin del análisis.` }
+          ],
+          final: `<b>Resultados completos, {name}.</b> Todos los valores están perfectamente… excepto uno: <b>tu autoestima, que sigue por debajo de lo que mereces</b>. No te preocupes, el equipo tiene preparado un tratamiento intensivo de «te lo repetiré todos los días». Sin fecha de fin.`,
+          next: "Pasar a Quirófano →"
+        },
+
+        quirofano: {
+          intro: `Planta 3 · Quirófano. Procedimiento: operación a corazón abierto (el mío, que ya lo tienes abierto desde hace tiempo). Antes de empezar necesito tu consentimiento informado. Lee con calma y marca cada cláusula.`,
+          clauses: [
+            `Acepto que me quieran sin pedirme nada a cambio.`,
+            `Acepto que me recuerden, cada vez que lo olvide, que ya soy suficiente.`,
+            `Acepto tener hojas de repuesto ilimitadas cuando me equivoque, porque equivocarse también es de buena médica.`,
+            `Acepto que mi revisión mensual incluya desayunar bien y dormir ocho horas, aunque proteste.`,
+            `Acepto, con todos los riesgos, ser muy, muy querida por Yhair.`
+          ],
+          signHelp: "Y ahora, la firma de la paciente:",
+          next: "Firmar y recibir el alta",
+          stamp: "Alta médica con mucho cariño",
+          altaTitle: "Operación exitosa, {name}.",
+          altaText: `Cirugía sin complicaciones: el corazón sigue abierto y sigue siendo tuyo. Te damos el alta, pero antes de salir por la puerta, en el archivo clínico hay un último papel que lleva tu nombre. Está sellado, y no se puede abrir todavía.`
+        },
+
+        capsula: {
+          title: "Cápsula del tiempo",
+          lockedIntro: `Este documento lo escribí el 15 de diciembre de 2026, la víspera de tu primer día de trabajo. Está sellado y solo se abre cuando pase un año exacto. Hasta entonces, la cuenta atrás corre sola.`,
+          lockedHint: `Guárdate esta página. Ábrela ese día y lee con calma. Ojo: el candado es de cariño, no de seguridad. Cualquier trampa se paga en remordimientos.`,
+          openIntro: `Ha pasado un año exacto. El sello se ha roto. Esto te lo escribí antes de que empezaras.`,
+          noteTitle: "Escríbele a tu yo de dentro de un año",
+          noteHelp: `Hoy es la víspera de tu primer día. ¿Cómo te sientes? ¿Qué esperas? ¿Qué miedos tienes? Escríbelo aquí. Se abrirá junto con mi carta, y entonces sabrás cuánto has crecido.`,
+          notePlaceholder: "Querida yo de 2027…",
+          letter: [
+            `{name}:`,
+            `Si estás leyendo esto, es que ha pasado un año exacto desde tu primer día de trabajo. Un año entero. Yo te escribo desde la víspera: es 15 de diciembre de 2026, el calendario de adviento está medio reescrito porque no pude esperar a felicitarte, y mañana empiezas.`,
+            `Quiero contarte lo que pensaba esta noche: que no dudé ni un segundo. Desde el primer día confié en ti. En tu forma de cuidar, en tu paciencia con niños que todavía ni conoces, en cómo preguntas «¿estás bien?» queriendo de verdad la respuesta. No necesité ver tu primera guardia para saber que ibas a ser una médica enorme. Lo supe mucho antes, y nada de lo que haya pasado este año debería haberte hecho dudar de ello.`,
+            `Si hubo días difíciles (y habrá habido), recuerda a esa chica que se ponía nerviosa antes de empezar y que decía «si me conocieran, verían que soy buena». Ya te conocen. Ya lo ven. Y si algún día volviste a sentir que no eras suficiente, esta carta es para ese día: eres más de lo que tú crees, y siempre lo fuiste.`,
+            `Que sigas desayunando, que sigas durmiendo tus ocho horas, que sigas riéndote fuerte, que sigas mandándome audios de «dos minutos» que duran diez. Que cuando alguien te pregunte cómo fue tu primer año, digas la verdad: que fue difícil y bonito, y que lo hiciste tú.`,
+            `Y una última cosa, la más importante: ojalá estemos leyendo esto juntos. Y si no lo estamos, que sepas igualmente que aquel diciembre alguien te miró, te vio como eras, y se sintió el hombre más afortunado de este mundo.`,
+            `Gracias por dejarme ser parte de tu primer día. Y de todos los que vengan.`
+          ]
+        }
+      }
     },
 
     // ============================================================
@@ -1452,6 +1682,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
           case "trivia": return "❓";
           case "parte": return "🩺";
           case "sopa": return "🔤";
+          case "hospital": return "🏥";
           case "interruptor": return "🔘";
           case "voz": return "📻";
           case "cielo": return "🌌";
@@ -1508,6 +1739,12 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
             <button class="esp-btn alt" id="canGo" type="button">Desbloquear</button>
           </div>
           <div class="can-letter" id="canLetter"></div>
+        </div>`;
+    } else if (d.dynamicType === "hospital" && d.extra) {
+      extraHTML = `
+        <div class="hos" id="hospital">
+          <div class="hos-steps"></div>
+          <div class="hos-stage"></div>
         </div>`;
     } else if (d.dynamicType === "sopa" && d.extra) {
       extraHTML = `
@@ -1691,6 +1928,7 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     if (d.dynamicType === "interruptor" || d.dynamicType === "parte") setupInterruptor();
     if (d.dynamicType === "cancion" && d.extra) setupCancion(d.extra);
     if (d.dynamicType === "sopa" && d.extra) setupSopa(d.extra);
+    if (d.dynamicType === "hospital" && d.extra) setupHospital(d.extra);
     if (d.type === "dinamica" && d.dynamicType === "trivia") setupTrivia(d.extra.questions);
     if (d.type === "dinamica" && d.dynamicType === "cielo") setupCielo(d.extra);
     if (d.type === "dinamica" && d.dynamicType === "tiempo") setupTiempo(d.extra);
@@ -1895,6 +2133,394 @@ Las normas de este escenario son sencillas: cada día se desbloquea una casilla 
     saved.forEach(k => { const w = words.find(v => v.key === k); if (w && !found.includes(k)) { found.push(k); markFound(w, false); } });
     upd();
     if (found.length === words.length) finale(true);
+  }
+
+  // ===== DÍA 15 · HOSPITAL + CÁPSULA DEL TIEMPO =====
+  function setupHospital(x) {
+    const root = document.getElementById("hospital");
+    if (!root) return;
+    const stage = root.querySelector(".hos-stage");
+    const stepsEl = root.querySelector(".hos-steps");
+    const KEY = "adviento_d15";
+    const admin = isAdmin();
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const UNLOCK = new Date(x.unlockAt).getTime();
+
+    // ---- guardado (se salta en modo admin para que tus pruebas no ensucien nada)
+    let S = { step: 0, ficha: null, note: "", done: false };
+    if (!admin) {
+      try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+    }
+    const save = () => { if (admin) return; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+    const NAMES = ["Ingreso", "Urgencias", "Radiología", "Laboratorio", "Quirófano", "Cápsula"];
+    let cleanups = [];
+    function clean() { cleanups.forEach(f => { try { f(); } catch (e) {} }); cleanups = []; }
+    function setSteps(n) {
+      stepsEl.innerHTML = NAMES.map((t, i) => `<span class="hos-step ${i === n ? "on" : (i < n ? "done" : "")}">${i < n ? "✓ " : ""}${t}</span>`).join("");
+    }
+    function sign(title, sub) {
+      return `<div class="hos-sign"><div class="cross">+</div><div><b>${title}</b><small>${sub}</small></div></div>`;
+    }
+    const pname = () => (S.ficha && S.ficha.name) || CONFIG.herName;
+
+    // ---------- 0 · PUERTA
+    function stageIntro() {
+      setSteps(-1);
+      const resume = S.done ? "Ir directo a mi cápsula del tiempo 🕰️" : (S.ficha ? "Seguir donde lo dejé" : "Entrar al hospital 🏥");
+      stage.innerHTML = `
+        <div class="hos-card">
+          ${sign(x.hospitalName, "Servicio de Urgencias Sentimentales · abierto 24 h")}
+          <p class="hos-p">${x.introText}</p>
+          <div class="hos-actions">
+            <button class="hos-btn teal" id="hosEnter">${resume}</button>
+            ${S.done ? `<button class="hos-btn alt" id="hosAgain">Recorrer el hospital otra vez</button>` : ""}
+          </div>
+        </div>`;
+      stage.querySelector("#hosEnter").onclick = () => go(S.done ? 6 : (S.ficha ? Math.min(5, Math.max(2, S.step)) : 1));
+      const ag = stage.querySelector("#hosAgain");
+      if (ag) ag.onclick = () => go(2);
+    }
+
+    // ---------- 1 · FICHA DE INGRESO
+    function stageFicha() {
+      const f = x.ficha;
+      const F = S.ficha || {};
+      stage.innerHTML = `
+        <div class="hos-card">
+          ${sign("Ficha de ingreso", "Paciente nueva · rellenar con letra clara y sin mentir")}
+          <div class="hos-field"><label class="t" for="hfName">${f.nameLabel}</label>
+            <input class="hos-in" id="hfName" maxlength="40" placeholder="${esc(CONFIG.herName)}" value="${esc(F.name || "")}">
+            <span class="help">${f.nameHelp}</span></div>
+          <div class="hos-field"><label class="t" for="hfAge">${f.ageLabel}</label>
+            <select class="hos-sel" id="hfAge">${f.ages.map((a, i) => `<option value="${i}" ${F.age == i ? "selected" : ""}>${a}</option>`).join("")}</select></div>
+          <div class="hos-field"><label class="t" for="hfW">${f.weightLabel}</label>
+            <input class="hos-range" id="hfW" type="range" min="1" max="20" value="${F.hugs || 10}">
+            <div class="hos-rangeval" id="hfWv"></div></div>
+          <div class="hos-field"><span class="t" style="display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hos-teal);margin-bottom:.35rem;font-weight:600">${f.bloodLabel}</span>
+            <div class="hos-chips">${f.bloods.map((b, i) => `<label class="hos-chip"><input type="radio" name="hfB" value="${i}" ${(F.blood == null ? i === 0 : F.blood == i) ? "checked" : ""}><span>${b}</span></label>`).join("")}</div></div>
+          <div class="hos-field"><span class="t" style="display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hos-teal);margin-bottom:.35rem;font-weight:600">${f.allergyLabel}</span>
+            <div class="hos-chips">${f.allergies.map((a, i) => `<label class="hos-chip"><input type="checkbox" name="hfA" value="${i}" ${(F.allergies || []).includes(i) ? "checked" : ""}><span>${a}</span></label>`).join("")}</div>
+            <span class="help">${f.allergyHelp}</span></div>
+          <div class="hos-field"><span class="t" style="display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hos-teal);margin-bottom:.35rem;font-weight:600">${f.reasonLabel}</span>
+            <div class="hos-chips">${f.reasons.map((r, i) => `<label class="hos-chip"><input type="radio" name="hfR" value="${i}" ${(F.reason == null ? i === f.reasons.length - 1 : F.reason == i) ? "checked" : ""}><span>${r}</span></label>`).join("")}</div></div>
+          <div class="hos-field"><span class="t" style="display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hos-teal);margin-bottom:.35rem;font-weight:600">${f.emergLabel}</span>
+            <div class="hos-emerg"><span style="font-size:24px">📞</span><span>${f.emerg}</span></div></div>
+          <div class="hos-actions"><button class="hos-btn teal" id="hfGo">Firmar el ingreso ✍️</button></div>
+        </div>`;
+      const w = stage.querySelector("#hfW"), wv = stage.querySelector("#hfWv");
+      const upd = () => { wv.textContent = `${w.value} abrazos al día` + (w.value >= 10 ? " · dosis recomendada ✔" : " · dosis insuficiente, el equipo médico discrepa"); };
+      w.oninput = upd; upd();
+      stage.querySelector("#hfGo").onclick = () => {
+        const q = n => (stage.querySelector(`input[name="${n}"]:checked`) || {}).value;
+        S.ficha = {
+          name: stage.querySelector("#hfName").value.trim() || CONFIG.herName,
+          age: Number(stage.querySelector("#hfAge").value),
+          hugs: Number(w.value),
+          blood: Number(q("hfB")),
+          allergies: Array.from(stage.querySelectorAll('input[name="hfA"]:checked')).map(i => Number(i.value)),
+          reason: Number(q("hfR"))
+        };
+        save();
+        stage.innerHTML = `<div class="hos-card hos-alta">
+          <div class="hos-stamp">Paciente ingresada</div>
+          <p class="hos-h" style="margin-top:1.2rem">${esc(S.ficha.name)}, ya tienes cama.</p>
+          <p class="hos-p">Historia clínica nº <b>HC-1512-2026</b>. Motivo: <i>${f.reasons[S.ficha.reason]}</i>. Grupo: <b>${f.bloods[S.ficha.blood]}</b>.</p>
+          <p class="hos-p soft">Te acompaño por los pasillos. Primera parada: Urgencias.</p>
+          <div class="hos-actions" style="justify-content:center"><button class="hos-btn teal" id="hfNext">A Urgencias →</button></div></div>`;
+        stage.querySelector("#hfNext").onclick = () => go(2);
+      };
+    }
+
+    // ---------- ECG reutilizable
+    function ecgShape(p) {
+      if (p < 0.10) return 0;
+      if (p < 0.16) return 0.16 * Math.sin((p - 0.10) / 0.06 * Math.PI);
+      if (p < 0.22) return 0;
+      if (p < 0.25) return -0.18 * ((p - 0.22) / 0.03);
+      if (p < 0.29) return -0.18 + 1.18 * ((p - 0.25) / 0.04);
+      if (p < 0.33) return 1.0 - 1.35 * ((p - 0.29) / 0.04);
+      if (p < 0.37) return -0.35 + 0.35 * ((p - 0.33) / 0.04);
+      if (p < 0.50) return 0;
+      if (p < 0.62) return 0.26 * Math.sin((p - 0.50) / 0.12 * Math.PI);
+      return 0;
+    }
+    function makeEcg(canvas, getBpm) {
+      const ctx = canvas.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = Math.max(200, canvas.clientWidth), H = 130;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.scale(dpr, dpr);
+      const speed = 150; // px/s
+      const buf = []; let phase = 0, last = performance.now(), stopped = false, raf = 0;
+      function frame(t) {
+        if (stopped || !canvas.isConnected) return;
+        const dt = Math.min(0.05, (t - last) / 1000); last = t;
+        const n = Math.max(1, Math.round(speed * dt));
+        for (let i = 0; i < n; i++) {
+          phase += (getBpm() / 60) / speed;
+          buf.push(ecgShape(phase % 1) + (Math.random() - .5) * 0.012);
+        }
+        while (buf.length > W) buf.shift();
+        ctx.fillStyle = "#0d1f26"; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = "rgba(125,255,178,.08)"; ctx.lineWidth = 1; ctx.beginPath();
+        for (let gx = 0; gx < W; gx += 20) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+        for (let gy = 0; gy < H; gy += 20) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+        ctx.stroke();
+        ctx.strokeStyle = "#7dffb2"; ctx.lineWidth = 2; ctx.shadowColor = "#7dffb2"; ctx.shadowBlur = 8; ctx.lineJoin = "round";
+        ctx.beginPath();
+        const off = W - buf.length;
+        buf.forEach((v, i) => { const px = off + i, py = H * 0.68 - v * H * 0.5; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
+        ctx.stroke(); ctx.shadowBlur = 0;
+        raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+      cleanups.push(() => { stopped = true; cancelAnimationFrame(raf); });
+    }
+
+    // ---------- 2 · URGENCIAS (tomar el pulso)
+    function stageUrgencias() {
+      const L = x.urgencias;
+      stage.innerHTML = `
+        <div class="hos-card">
+          ${sign("Nivel 1 · Urgencias", "Toma de constantes")}
+          <p class="hos-p">${L.intro.replace("{name}", esc(pname()))}</p>
+          <div class="hos-mon"><canvas id="hosEcg"></canvas><div class="hos-bpm"><span id="hosBpm">62</span><small>LPM</small></div></div>
+          <button class="hos-pulse" id="hosPulse" aria-label="Mantén pulsado para tomar el pulso"><span class="fp">🫀</span><span id="hosPulseT">${L.hold}</span></button>
+          <div class="hos-meter"><i id="hosMeter"></i></div>
+          <div id="hosUOut"></div>
+          <div class="hos-actions"><button class="hos-btn teal" id="hosNext" disabled>${L.next}</button></div>
+        </div>`;
+      let bpm = 62, holding = false, prog = 0, finished = false, lastT = performance.now();
+      makeEcg(stage.querySelector("#hosEcg"), () => bpm);
+      const bpmEl = stage.querySelector("#hosBpm"), meter = stage.querySelector("#hosMeter"), btn = stage.querySelector("#hosPulse"), tt = stage.querySelector("#hosPulseT");
+      let raf = 0, stopped = false;
+      function tick(t) {
+        if (stopped || !btn.isConnected) return;
+        const dt = Math.min(0.1, (t - lastT) / 1000); lastT = t;
+        if (!finished) {
+          if (holding) prog = Math.min(100, prog + dt * 100 / 3.2);
+          else prog = Math.max(0, prog - dt * 40);
+          bpm += ((62 + prog * 0.78) - bpm) * Math.min(1, dt * 4);
+          meter.style.width = prog + "%";
+          bpmEl.textContent = Math.round(bpm);
+          if (prog >= 100) {
+            finished = true; holding = false; btn.classList.remove("hold");
+            tt.textContent = L.holdDone;
+            stage.querySelector("#hosUOut").innerHTML = `<div class="hos-result">${L.result.replace("{name}", esc(pname()))}</div>`;
+            stage.querySelector("#hosNext").disabled = false;
+          }
+        } else {
+          bpm += ((98 + Math.sin(t / 400) * 4) - bpm) * Math.min(1, dt * 2);
+          bpmEl.textContent = Math.round(bpm);
+        }
+        raf = requestAnimationFrame(tick);
+      }
+      raf = requestAnimationFrame(tick);
+      cleanups.push(() => { stopped = true; cancelAnimationFrame(raf); });
+      const down = e => { if (finished) return; e.preventDefault(); holding = true; btn.classList.add("hold"); tt.textContent = L.holding; };
+      const up = () => { if (finished) return; holding = false; btn.classList.remove("hold"); tt.textContent = L.hold; };
+      btn.addEventListener("pointerdown", down);
+      window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+      btn.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") down(e); });
+      btn.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") up(); });
+      btn.addEventListener("contextmenu", e => e.preventDefault());
+      cleanups.push(() => { window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); });
+      stage.querySelector("#hosNext").onclick = () => go(3);
+    }
+
+    // ---------- 3 · RADIOLOGÍA
+    function stageRadio() {
+      const L = x.radio;
+      let ribs = "", verts = "";
+      for (let i = 0; i < 6; i++) {
+        const y = 62 + i * 15;
+        ribs += `<path d="M100 ${y} Q ${58 - i * 2} ${y - 14} ${34 + i * 3} ${y + 14}" /><path d="M100 ${y} Q ${142 + i * 2} ${y - 14} ${166 - i * 3} ${y + 14}" />`;
+      }
+      for (let i = 0; i < 12; i++) verts += `<rect x="96" y="${34 + i * 16}" width="8" height="10" rx="3" />`;
+      const heart = `<path class="heart-x" d="M100 160 C58 128 52 98 72 86 C86 78 98 84 100 94 C102 84 114 78 128 86 C148 98 142 128 100 160Z" fill="rgba(255,90,120,.35)" stroke="#ff7a96" stroke-width="2.5"/>`;
+      const wings = `<g fill="rgba(255,196,120,.0)" stroke="#ffd88a" stroke-width="1.6" opacity=".9"><path d="M92 120 C60 90 40 108 56 130 C68 140 84 134 92 126Z" /><path d="M108 120 C140 90 160 108 144 130 C132 140 116 134 108 126Z" /></g>`;
+      stage.innerHTML = `
+        <div class="hos-card">
+          ${sign("Nivel 2 · Radiología", "Placa de tórax · sala 2")}
+          <p class="hos-p">${L.intro}</p>
+          <div class="hos-xr" id="hosXr">
+            <svg viewBox="0 0 200 230" preserveAspectRatio="xMidYMid meet">
+              <path d="M30 34 Q100 6 170 34 L186 120 Q182 190 164 226 L36 226 Q18 190 14 120 Z" fill="none" stroke="rgba(159,243,255,.25)" stroke-width="2"/>
+            </svg>
+            <svg class="layer-x" id="hosXl" viewBox="0 0 200 230" preserveAspectRatio="xMidYMid meet">
+              <g fill="none" stroke="rgba(190,245,255,.75)" stroke-width="3" stroke-linecap="round">${ribs}</g>
+              <g fill="rgba(190,245,255,.55)">${verts}</g>
+              <path d="M30 34 Q100 6 170 34" fill="none" stroke="rgba(190,245,255,.8)" stroke-width="3"/>
+              ${wings}${heart}
+            </svg>
+            <div class="beam" id="hosBeam"></div>
+          </div>
+          <label class="hos-field" style="display:block"><span class="t" style="display:block;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--hos-teal);font-weight:600">${L.slider}</span>
+            <input class="hos-range" id="hosSlide" type="range" min="0" max="100" value="0"></label>
+          <div class="hos-finds" id="hosFinds">${L.finds.map(f => `<div class="hos-find"><b>${f.t}</b>${f.d}</div>`).join("")}</div>
+          <div class="hos-actions"><button class="hos-btn teal" id="hosNext" disabled>${L.next}</button></div>
+        </div>`;
+      const sl = stage.querySelector("#hosSlide"), xl = stage.querySelector("#hosXl"), beam = stage.querySelector("#hosBeam"), finds = stage.querySelectorAll(".hos-find");
+      const n = finds.length;
+      const upd = () => {
+        const v = Number(sl.value);
+        xl.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
+        beam.style.left = `calc(${v}% - 1px)`;
+        beam.style.opacity = v >= 100 ? 0 : 1;
+        finds.forEach((el, i) => el.classList.toggle("on", v >= (i + 1) * (100 / n) - 8));
+        stage.querySelector("#hosNext").disabled = v < 99;
+      };
+      sl.oninput = upd; upd();
+      stage.querySelector("#hosNext").onclick = () => go(4);
+    }
+
+    // ---------- 4 · LABORATORIO
+    function stageLab() {
+      const L = x.lab;
+      stage.innerHTML = `
+        <div class="hos-card">
+          ${sign("Nivel 3 · Laboratorio", "Análisis de sangre · resultados al momento")}
+          <p class="hos-p">${L.intro}</p>
+          <div class="hos-tubes">${L.tubes.map((t, i) => `<button class="hos-tube" data-i="${i}" aria-label="Analizar muestra: ${esc(t.name)}"><div class="glass"><div class="fill"></div></div><span class="lbl">${t.name}</span></button>`).join("")}</div>
+          <div class="hos-labs" id="hosLabs"></div>
+          <div class="hos-actions"><button class="hos-btn teal" id="hosNext" disabled>${L.next}</button></div>
+        </div>`;
+      let n = 0;
+      stage.querySelectorAll(".hos-tube").forEach(b => b.onclick = () => {
+        if (b.classList.contains("full")) return;
+        b.classList.add("full");
+        const t = L.tubes[Number(b.dataset.i)];
+        setTimeout(() => {
+          const d = document.createElement("div");
+          d.className = "hos-lab";
+          d.innerHTML = `<span class="v">${t.value}</span><b>${t.name}.</b> ${t.text}`;
+          stage.querySelector("#hosLabs").appendChild(d);
+          n++;
+          if (n >= L.tubes.length) {
+            const r = document.createElement("div");
+            r.className = "hos-result"; r.innerHTML = L.final.replace("{name}", esc(pname()));
+            stage.querySelector("#hosLabs").appendChild(r);
+            stage.querySelector("#hosNext").disabled = false;
+          }
+        }, 900);
+      });
+      stage.querySelector("#hosNext").onclick = () => go(5);
+    }
+
+    // ---------- 5 · QUIRÓFANO (consentimiento + firma)
+    function stageQuirofano() {
+      const L = x.quirofano;
+      stage.innerHTML = `
+        <div class="hos-card">
+          ${sign("Nivel 4 · Quirófano", "Consentimiento informado")}
+          <p class="hos-p">${L.intro}</p>
+          <div class="hos-consent">${L.clauses.map((c, i) => `<label class="hos-clause"><input type="checkbox" data-c><span>${c}</span></label>`).join("")}</div>
+          <p class="hos-p soft" style="margin-bottom:.2rem">${L.signHelp}</p>
+          <div class="hos-sigwrap" id="hosSigW"><canvas id="hosSig"></canvas><div class="ph">Firma aquí con el dedo o el ratón ✍️</div></div>
+          <div class="hos-actions"><button class="hos-btn alt" id="hosClr">Borrar firma</button><button class="hos-btn teal" id="hosNext" disabled>${L.next}</button></div>
+        </div>`;
+      const cv = stage.querySelector("#hosSig"), wrap = stage.querySelector("#hosSigW"), ctx = cv.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = cv.clientWidth, ch = 120; cv.width = cw * dpr; cv.height = ch * dpr; ctx.scale(dpr, dpr);
+      ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#7c2d3a";
+      let drawing = false, len = 0, lx = 0, ly = 0;
+      const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      cv.addEventListener("pointerdown", e => { drawing = true; [lx, ly] = pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(lx, ly, 1, 0, 7); ctx.stroke(); e.preventDefault(); });
+      cv.addEventListener("pointermove", e => { if (!drawing) return; const [px, py] = pos(e); ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(px, py); ctx.stroke(); len += Math.hypot(px - lx, py - ly); lx = px; ly = py; wrap.classList.add("has"); check(); });
+      const end = () => { drawing = false; };
+      cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+      const boxes = Array.from(stage.querySelectorAll("[data-c]"));
+      function check() { stage.querySelector("#hosNext").disabled = !(boxes.every(b => b.checked) && len > 120); }
+      boxes.forEach(b => b.onchange = check);
+      stage.querySelector("#hosClr").onclick = () => { ctx.clearRect(0, 0, cw, ch); len = 0; wrap.classList.remove("has"); check(); };
+      stage.querySelector("#hosNext").onclick = () => {
+        S.done = true; save();
+        stage.innerHTML = `<div class="hos-card hos-alta">
+          <div class="hos-stamp">${L.stamp}</div>
+          <p class="hos-h" style="margin-top:1.3rem">${L.altaTitle.replace("{name}", esc(pname()))}</p>
+          <p class="hos-p">${L.altaText}</p>
+          <div class="hos-actions" style="justify-content:center"><button class="hos-btn" id="hosCap">Recoger el último papel 📜</button></div></div>`;
+        setSteps(5);
+        stage.querySelector("#hosCap").onclick = () => go(6);
+      };
+    }
+
+    // ---------- 6 · CÁPSULA DEL TIEMPO
+    function stageCapsule() {
+      const C = x.capsula;
+      let preview = false;
+      function render() {
+        clean();
+        const unlocked = Date.now() >= UNLOCK || preview;
+        stage.innerHTML = `
+          <div class="hos-cap">
+            <div class="hos-seal ${unlocked ? "broken" : ""}">🫀</div>
+            <div class="sub">Archivo clínico · sellado el 15 de diciembre de 2026</div>
+            <h3>${C.title}</h3>
+            <p class="hos-p" style="text-align:center">${unlocked ? C.openIntro : C.lockedIntro}</p>
+            ${unlocked ? "" : `
+              <div class="sub">Se abre el ${x.unlockLabel}</div>
+              <div class="hos-count" id="hosCount"><div><b id="cD">0</b><span>días</span></div><div><b id="cH">0</b><span>horas</span></div><div><b id="cM">0</b><span>min</span></div><div><b id="cS">0</b><span>seg</span></div></div>
+              <p class="hos-p soft" style="text-align:center;font-size:14px">${C.lockedHint}</p>`}
+          </div>
+          ${unlocked ? `<div class="hos-letter" id="hosLetter">${C.letter.map(p => `<p>${p.replace(/\{name\}/g, esc(pname()))}</p>`).join("")}<p class="modal-signature" style="margin-top:1.4rem">— ${CONFIG.signOff}</p>
+              ${S.note ? `<div class="hos-prev" style="border-top:1px dashed var(--hairline);padding-top:1rem;margin-top:1.4rem"><b style="color:var(--hos-teal);letter-spacing:.1em;text-transform:uppercase;font-size:12px">Lo que te escribiste hace un año</b><p style="font-style:italic;white-space:pre-wrap">${esc(S.note)}</p></div>` : ""}
+            </div>` : `
+          <div class="hos-card hos-note" style="margin-top:1.1rem">
+            <p class="hos-h">${C.noteTitle}</p>
+            <p class="hos-p soft">${C.noteHelp}</p>
+            <textarea class="hos-ta" id="hosNote" maxlength="2500" placeholder="${esc(C.notePlaceholder)}">${esc(S.note)}</textarea>
+            <div class="hos-actions"><button class="hos-btn teal" id="hosSave">Guardar en la cápsula</button><button class="hos-btn alt" id="hosDl">Descargar copia</button></div>
+            <p class="hos-saved" id="hosSaved"></p>
+          </div>`}
+          <div class="hos-actions" style="justify-content:center;margin-top:1rem">
+            <button class="hos-btn alt" id="hosBack">Volver a los pasillos</button>
+            ${admin && !unlocked ? `<button class="hos-btn alt" id="hosPrev">👁 Ver cómo se abre (solo tú ves esto)</button>` : ""}
+            ${admin && preview ? `<button class="hos-btn alt" id="hosPrevOff">Cerrar vista previa</button>` : ""}
+          </div>`;
+        const back = stage.querySelector("#hosBack"); if (back) back.onclick = () => go(0);
+        const pv = stage.querySelector("#hosPrev"); if (pv) pv.onclick = () => { preview = true; render(); };
+        const pvo = stage.querySelector("#hosPrevOff"); if (pvo) pvo.onclick = () => { preview = false; render(); };
+        if (!unlocked) {
+          const ta = stage.querySelector("#hosNote"), saved = stage.querySelector("#hosSaved");
+          stage.querySelector("#hosSave").onclick = () => { S.note = ta.value; save(); saved.textContent = "Guardada en esta cápsula ✓ (también puedes descargar una copia, por si acaso)."; };
+          stage.querySelector("#hosDl").onclick = () => {
+            S.note = ta.value; save();
+            const F = S.ficha, f = x.ficha;
+            const txt = `CÁPSULA DEL TIEMPO · 15 de diciembre de 2026\nPara abrir el ${x.unlockLabel}\n\nPaciente: ${pname()}\n` +
+              (F ? `Grupo: ${f.bloods[F.blood]}\nMotivo de ingreso: ${f.reasons[F.reason]}\n` : "") + `\n${ta.value}\n`;
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+            a.download = "mi-capsula-del-tiempo.txt"; document.body.appendChild(a); a.click(); a.remove();
+          };
+          const cD = stage.querySelector("#cD"), cH = stage.querySelector("#cH"), cM = stage.querySelector("#cM"), cS = stage.querySelector("#cS");
+          const tick = () => {
+            const d = UNLOCK - Date.now();
+            if (d <= 0) { render(); return; }
+            cD.textContent = Math.floor(d / 864e5);
+            cH.textContent = Math.floor(d / 36e5) % 24;
+            cM.textContent = Math.floor(d / 6e4) % 60;
+            cS.textContent = Math.floor(d / 1e3) % 60;
+          };
+          tick();
+          const id = setInterval(() => { if (!cD.isConnected) { clearInterval(id); return; } tick(); }, 1000);
+          cleanups.push(() => clearInterval(id));
+        }
+      }
+      render();
+    }
+
+    // índice interno: 0 puerta · 1 ficha · 2 urgencias · 3 radio · 4 lab · 5 quirófano · 6 cápsula
+    const STAGES = [stageIntro, stageFicha, stageUrgencias, stageRadio, stageLab, stageQuirofano, stageCapsule];
+    function go(n) {
+      clean();
+      if (n > 0) { S.step = n; save(); }
+      setSteps(n - 1);
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+      STAGES[n]();
+    }
+    stageIntro();
   }
 
   function setupBillete(x) {
